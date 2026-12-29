@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var s = localStorage.getItem("mf-color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+      var p = new URLSearchParams(location.search).get("lang");
+      var l = (p === "en" || p === "ar") ? p : (localStorage.getItem("mf-lang") || "ar");
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === "en" ? "ltr" : "rtl";
+    } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#0F4D3A" />
+  <link rel="icon" type="image/png" href="screenshots/logo.png" />
+  <title>Mo-Finance — الإدارة المالية الشخصية والعائلية | Personal &amp; Multi-Family Android Platform</title>
+  <meta name="description" content="Mo-Finance is an offline-first native Android (Jetpack Compose) personal and multi-family financial platform with Supabase RLS, on-device smart categorization, live Zakat pricing, agricultural lands, and wedding Nuqta." />
+  <meta property="og:title" content="Mo-Finance — Offline-First Personal &amp; Multi-Family Financial Platform" />
+  <meta property="og:description" content="Native Android (Jetpack Compose) + Supabase RLS financial ledger with offline delta sync, on-device Arabic/English categorization, live Zakat rates, lands &amp; rentals, and wedding Nuqta." />
+  <meta property="og:image" content="https://mohamedredaaa.github.io/mo-finance-releases/screenshots/hero-banner.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">
+    <span class="ar">تخطي إلى المحتوى الرئيسي</span>
+    <span class="en">Skip to main content</span>
+  </a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">
+        <img src="screenshots/logo.png" alt="Mo-Finance" width="38" height="38" class="brand-logo" />
+        <span class="brand-name"><bdi dir="ltr">Mo-Finance</bdi></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#classifier-lab">
+          <span class="ar">التصنيف الذكي</span>
+          <span class="en">Smart AI</span>
+        </a>
+        <a href="#pillars">
+          <span class="ar">أركان العيلة</span>
+          <span class="en">Pillars</span>
+        </a>
+        <a href="#architecture">
+          <span class="ar">المعمارية</span>
+          <span class="en">Architecture</span>
+        </a>
+        <a href="#gallery">
+          <span class="ar">الشاشات</span>
+          <span class="en">Screens</span>
+        </a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="langToggle" type="button" class="ctrl-btn" aria-label="Switch language">
+          <span class="ar">English</span>
+          <span class="en">العربية</span>
+        </button>
+
+        <button id="themeToggle" type="button" class="ctrl-btn icon-only" aria-label="Toggle color scheme">
+          <span class="theme-opt theme-opt-to-dark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span class="sr-only">Switch to dark mode</span>
+          </span>
+          <span class="theme-opt theme-opt-to-light">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span class="sr-only">Switch to light mode</span>
+          </span>
+        </button>
+
+        <a class="btn-header-cta" href="https://github.com/Mohamedredaaa/mo-finance-releases/releases/latest">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span class="ar">تحميل <bdi dir="ltr">APK</bdi></span>
+          <span class="en">Download APK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- FIRST VIEWPORT: Full-Field Deep Egyptian Emerald Showcase Stage -->
+    <section id="top" class="hero-stage">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <h1>
+            <span class="ar">خصوصيتك المالية الكاملة، ومساحة عيلتك المشتركة في تطبيق <bdi dir="ltr">Android</bdi> واحد.</span>
+            <span class="en">Complete personal privacy and real-time multi-family wealth in one native Android app.</span>
+          </h1>
+
+          <p class="hero-lead">
+            <span class="ar">منصة مالية نيتف مبنية بتقنيات <bdi dir="ltr">Kotlin</bdi> و <bdi dir="ltr">Jetpack Compose</bdi> و <bdi dir="ltr">Supabase RLS</bdi>. تعمل <bdi dir="ltr">100%</bdi> أوفلاين بمزامنة دلتا مضغوطة، وتصنّف مصاريفك تلقائياً على جهازك باللهجة المصرية والإنجليزية، وتجمع بين المحافظ والزكاة لايف والأراضي الزراعية ونُقط الأفراح.</span>
+            <span class="en">A production native Android platform built with Kotlin, Jetpack Compose, and Supabase PostgreSQL RLS. Works 100% offline with compacted delta sync, classifies expenses on-device in under 1ms, and unites personal ledgers with live-priced Zakat, agricultural lands, and Wedding Nuqta.</span>
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="https://github.com/Mohamedredaaa/mo-finance-releases/releases/latest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span class="ar">تحميل أحدث إصدار (<bdi dir="ltr">APK</bdi>)</span>
+              <span class="en">Download Latest APK</span>
+            </a>
+
+            <a class="btn btn-emerald-outline" href="#gallery">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              <span class="ar">استعرض الـ <bdi dir="ltr">17</bdi> شاشة</span>
+              <span class="en">Explore 17 Real Screens</span>
+            </a>
+
+            <a class="btn btn-text-light" href="https://myfinance-eg.vercel.app" target="_blank" rel="noopener noreferrer">
+              <span class="ar">البوابة الإلكترونية</span>
+              <span class="en">Web Portal</span>
+              <svg class="dir-mirror" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <dl class="proof-rail">
+            <div class="proof-item">
+              <dt><span class="ar">اختبارات الوحدة</span><span class="en">Unit Tests</span></dt>
+              <dd><bdi dir="ltr">456 / 456</bdi></dd>
+            </div>
+            <div class="proof-item">
+              <dt><span class="ar">اختبارات <bdi dir="ltr">E2E</bdi></span><span class="en">Compose E2E</span></dt>
+              <dd><bdi dir="ltr">4 / 4</bdi></dd>
+            </div>
+            <div class="proof-item">
+              <dt><span class="ar">حجم المشروع</span><span class="en">Codebase</span></dt>
+              <dd><bdi dir="ltr">39k+ LOC</bdi></dd>
+            </div>
+            <div class="proof-item">
+              <dt><span class="ar">قنوات البناء</span><span class="en">Flavors</span></dt>
+              <dd><bdi dir="ltr">Play · Direct · FOSS</bdi></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Live Phone Stage -->
+        <div class="hero-device-stage">
+          <div class="phone-frame" aria-live="polite">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img
+              id="heroPhoneImg"
+              src="screenshots/01-dashboard-light.png"
+              alt="Mo-Finance Android Dashboard Screen"
+              width="540"
+              height="1205"
+              fetchpriority="high"
+              class="phone-screen"
+            />
+          </div>
+
+          <div class="stage-caption" id="heroPhoneCaption">
+            <span class="ar">الرئيسية — فصل واضح بين الكاش والبنوك وصافي الفترة</span>
+            <span class="en">Dashboard Hero — Explicit Cash vs. Banks &amp; Period Net</span>
+          </div>
+
+          <div class="stage-switcher" role="tablist" aria-label="Interactive app preview switcher">
+            <button type="button" class="stage-pill is-active" role="tab" aria-selected="true"
+              data-src="screenshots/01-dashboard-light.png"
+              data-ar="الرئيسية — فصل واضح بين الكاش والبنوك وصافي الفترة"
+              data-en="Dashboard Hero — Explicit Cash vs. Banks &amp; Period Net">
+              <span class="ar">الرئيسية</span><span class="en">Dashboard</span>
+            </button>
+            <button type="button" class="stage-pill" role="tab" aria-selected="false"
+              data-src="screenshots/03-quick-add-smart-cat.png"
+              data-ar="الإضافة السريعة — تصنيف تلقائي على الجهاز فور كتابة التفاصيل"
+              data-en="Quick Add — Instant &lt;1ms on-device auto-categorization">
+              <span class="ar">التصنيف الذكي</span><span class="en">Smart Cat</span>
+            </button>
+            <button type="button" class="stage-pill" role="tab" aria-selected="false"
+              data-src="screenshots/04-transactions-ledger.png"
+              data-ar="معاملاتي — عرض مبسّط مع بحث مطوي ومشاركة انتقائية مع العيلة"
+              data-en="Distilled Ledger — Collapsible search &amp; selective family sharing">
+              <span class="ar">معاملاتي</span><span class="en">Ledger</span>
+            </button>
+            <button type="button" class="stage-pill" role="tab" aria-selected="false"
+              data-src="screenshots/05-calendar-range-filter.png"
+              data-ar="التقويم الموحّد — اختيار يوم واحد أو نطاق من — إلى في نافذة واحدة"
+              data-en="Unified Mini-Calendar — Single day or guided 2-step From → To range">
+              <span class="ar">التقويم</span><span class="en">Calendar</span>
+            </button>
+            <button type="button" class="stage-pill" role="tab" aria-selected="false"
+              data-src="screenshots/09-zakat-live-rates.png"
+              data-ar="حاسبة الزكاة — أسعار الذهب عيار 24/21/18 والفضة والدولار والريال لايف"
+              data-en="Zakat Calculator — Auto-refreshing 24K/21K/18K Gold, Silver, USD &amp; SAR">
+              <span class="ar">الزكاة لايف</span><span class="en">Live Zakat</span>
+            </button>
+            <button type="button" class="stage-pill" role="tab" aria-selected="false"
+              data-src="screenshots/02-dashboard-dark.png"
+              data-ar="الوضع الداكن — ألوان Deep Forest Slate متحققة وفق WCAG AA"
+              data-en="Dark Mode — Deep Forest Slate verified to WCAG AA contrast">
+              <span class="ar">الوضع الداكن</span><span class="en">Dark Mode</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Interactive Smart Categorization Lab (Prove, Don't Claim) -->
+    <section id="classifier-lab" class="section-band">
+      <div class="shell split-feature">
+        <div class="feature-narrative">
+          <h2>
+            <span class="ar">جرّب محرك التصنيف التلقائي بدون إنترنت</span>
+            <span class="en">Try the Offline Smart Categorization Engine</span>
+          </h2>
+          <p class="section-desc">
+            <span class="ar">داخل تطبيق <bdi dir="ltr">Mo-Finance</bdi>، يعمل محرك <bdi dir="ltr">SmartCategoryClassifier</bdi> محلياً بالكامل في أقل من <bdi dir="ltr">1ms</bdi> بدون إنترنت أو استهلاك <bdi dir="ltr">API</bdi>. اكتب أي تفصيلة باللهجة المصرية أو الإنجليزية وجرّب كيف يختار التصنيف المناسب ويحترم تصنيفاتك المخصصة حتى مع البادئات العربية مثل «لاماني» أو «بالبنزين».</span>
+            <span class="en">Inside Mo-Finance, SmartCategoryClassifier runs 100% locally in under 1ms with zero API cost. Type any Egyptian Arabic or English expense description below to see its 3-tier scoring engine match custom categories (with Arabic proclitic stripping), personal history, and domain vocabulary.</span>
+          </p>
+
+          <div class="lab-box">
+            <label for="demoDescInput" class="lab-label">
+              <span class="ar">اكتب تفاصيل المصروف أو اختر مثالاً:</span>
+              <span class="en">Type an expense note or pick a real example:</span>
+            </label>
+            <div class="lab-input-row">
+              <input
+                id="demoDescInput"
+                type="text"
+                autocomplete="off"
+                placeholder="مثال: تفويلة بنزين 92 أو صيدلية العزبي..."
+                data-placeholder-ar="مثال: تفويلة بنزين 92 أو صيدلية العزبي..."
+                data-placeholder-en="e.g. Uber airport trip, pharmacy, Carrefour..."
+              />
+            </div>
+
+            <div class="lab-samples" aria-label="Sample inputs">
+              <button type="button" class="sample-chip" data-text="تفويلة بنزين 92">تفويلة بنزين 92</button>
+              <button type="button" class="sample-chip" data-text="علاج لاماني">علاج لاماني</button>
+              <button type="button" class="sample-chip" data-text="صيدلية العزبي">صيدلية العزبي</button>
+              <button type="button" class="sample-chip" data-text="تجديد باقة نت وي">تجديد باقة نت وي</button>
+              <button type="button" class="sample-chip" data-text="سوبرماركت خضار وفاكهة">سوبرماركت خضار</button>
+              <button type="button" class="sample-chip" data-text="Carrefour coffee">Carrefour coffee</button>
+            </div>
+
+            <div class="lab-result" id="labResult" aria-live="polite">
+              <div class="lab-result-head">
+                <span class="lab-badge" id="labCategoryPill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                  <span id="labCategoryName">المواصلات والبنزين</span>
+                </span>
+                <span class="lab-tier" id="labTierText">الطبقة 3 • قاموس اللهجة المصرية والإنجليزية</span>
+              </div>
+              <p class="lab-explain" id="labExplain">
+                <span class="ar">تم رصد كلمة «بنزين» بدقة دون استدعاء سحابي — مع حماية ضد تطابق الكلمات القصيرة (مثل «نت» داخل «كنتاكي»).</span>
+                <span class="en">Matched fuel vocabulary locally with whole-phrase boundary guards preventing 2-letter hijacks.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-visuals-pair">
+          <figure class="device-figure">
+            <button type="button" class="shot-trigger" data-lightbox-index="2" aria-label="Enlarge Quick Add screenshot">
+              <img src="screenshots/03-quick-add-smart-cat.png" alt="Mo-Finance Quick Add live auto-categorization" width="540" height="1205" loading="lazy" />
+            </button>
+            <figcaption>
+              <span class="ar">شاشة الإضافة السريعة بعد كتابة <bdi dir="ltr">Uber fuel</bdi> — اختارت «المواصلات والبنزين» تلقائياً بشارة «تلقائي».</span>
+              <span class="en">Quick Add after typing "Uber fuel" — auto-picked Transport &amp; Fuel with the live Auto badge.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="device-figure device-figure-offset">
+            <button type="button" class="shot-trigger" data-lightbox-index="4" aria-label="Enlarge Calendar Range Filter screenshot">
+              <img src="screenshots/05-calendar-range-filter.png" alt="Mo-Finance Unified Mini-Calendar Date Range Filter" width="540" height="1205" loading="lazy" />
+            </button>
+            <figcaption>
+              <span class="ar">تقويم موحّد لفلترة المعاملات: اليوم، أمس، يوم محدد، أو نطاق «من — إلى» بخطوتي التالي.</span>
+              <span class="en">Single-window date filter: quick presets, exact day, or guided 2-step From → Next → To range.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Multi-Family & Regional Wealth Pillars (Interactive Editorial Tabs) -->
+    <section id="pillars" class="section-band section-tinted">
+      <div class="shell">
+        <div class="section-header-row">
+          <div>
+            <h2>
+              <span class="ar">وحدات متخصصة صُمّمت للواقع المالي للعيلة</span>
+              <span class="en">Purpose-Built Regional &amp; Multi-Family Wealth Modules</span>
+            </h2>
+            <p class="section-desc">
+              <span class="ar">ليس مجرد تطبيق مصاريف يومية — بل منظومة كاملة تخدم المساحة الشخصية والعائلية بحسابات دقيقة بالقرش والفدان والقيراط والنصاب اليومي المباشر.</span>
+              <span class="en">Far beyond basic expense tracking — dedicated dual-scope modules (Personal &amp; Family) engineered with integer-exact piasters, Feddan/Qirat/Sahm land arithmetic, and live Nisab pricing.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="pillar-tabs" role="tablist" aria-label="Mo-Finance specialized modules">
+          <button type="button" class="pillar-tab is-active" role="tab" aria-selected="true" data-pillar="zakat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg>
+            <span class="ar">الزكاة والأسعار لايف</span>
+            <span class="en">Zakat &amp; Live Rates</span>
+          </button>
+          <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="lands">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            <span class="ar">الأراضي والإيجارات</span>
+            <span class="en">Lands &amp; Rentals</span>
+          </button>
+          <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="nuqta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+            <span class="ar">نُقط الأفراح</span>
+            <span class="en">Wedding Nuqta</span>
+          </button>
+          <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="family">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="ar">تعدد العيلات والخصوصية</span>
+            <span class="en">Multi-Family &amp; Privacy</span>
+          </button>
+        </div>
+
+        <div class="pillar-stage">
+          <!-- Panel 1: Zakat -->
+          <article class="pillar-panel is-active" id="pillar-zakat" role="tabpanel">
+            <div class="pillar-text">
+              <h3>
+                <span class="ar">حساب النصاب وتوزيع الزكاة بأسعار السوق المباشرة</span>
+                <span class="en">Automated Nisab &amp; Zakat Distribution with Live Market Pricing</span>
+              </h3>
+              <p>
+                <span class="ar">يتصل التطبيق بـ <bdi dir="ltr">Edge Function</bdi> مخزّنة مؤقتاً كل <bdi dir="ltr">15</bdi> دقيقة على <bdi dir="ltr">Supabase</bdi> لجلب أسعار الذهب (عيار <bdi dir="ltr">24 / 21 / 18</bdi>) والفضة والدولار والريال السعودي تلقائياً وتحديث قيمة الأصول والنصاب فوراً، مع دعم متعدد العملات وزكاة المحاصيل الزراعية (<bdi dir="ltr">5%</bdi> / <bdi dir="ltr">10%</bdi>) وسجل المستحقين والصرف.</span>
+                <span class="en">Powered by a 15-minute edge-cached Supabase Edge Function so 1M+ users share a single upstream fetch. Automatically updates 24K/21K/18K Gold, Silver, USD, and SAR rates, recalculates Nisab across multi-currency cash &amp; agricultural crop harvests (5%/10%), and audits every payout to beneficiaries.</span>
+              </p>
+              <ul class="spec-list">
+                <li><span class="ar">نطاقان مستقلان تماماً: «زكاة العيلة» المشتركة و«زكاتي الشخصية» الخاصة.</span><span class="en">Dual isolated scopes: shared Family Zakat pool and private Personal Zakat.</span></li>
+                <li><span class="ar">دعم العملات المتعددة (<bdi dir="ltr">EGP, USD, SAR, EUR, GBP, AED, KWD</bdi>) مع تحويل تلقائي للجنيه.</span><span class="en">Multi-currency cash valuation (EGP, USD, SAR, EUR, GBP, AED, KWD) converted live.</span></li>
+                <li><span class="ar">تتبع فوري للواجب، المنصرف، والمتبقي مع ربط تلقائي بمعاملة المحفظة.</span><span class="en">Live tracking of Due, Distributed, and Remaining balances linked atomically to wallets.</span></li>
+              </ul>
+            </div>
+            <div class="pillar-media">
+              <button type="button" class="shot-trigger" data-lightbox-index="8" aria-label="Enlarge Zakat Live Rates screen">
+                <img src="screenshots/09-zakat-live-rates.png" alt="Zakat Live Market Rates Screen" width="540" height="1205" loading="lazy" />
+              </button>
+            </div>
+          </article>
+
+          <!-- Panel 2: Lands -->
+          <article class="pillar-panel" id="pillar-lands" role="tabpanel" hidden>
+            <div class="pillar-text">
+              <h3>
+                <span class="ar">حسابات دقيقة للفدان والقيراط والسهم وعُهد التحصيل</span>
+                <span class="en">Exact Feddan / Qirat / Sahm Arithmetic &amp; Rent Custody</span>
+              </h3>
+              <p>
+                <span class="ar">تُخزَّن كل مساحة زراعية كعدد صحيح من الأسهم (<bdi dir="ltr">1 فدان = 24 قيراط = 576 سهم</bdi>) بدون أي أخطاء كسور عشرية، مع توزيع المساحات على المستأجرين، ومتابعة عقود الإيجار والمتأخرات، ونظام «عُهدة الإيجار» الذي يسجّل ما حصّله كل فرد من العيلة حتى تسليمه رسمياً للمحفظة.</span>
+                <span class="en">Every parcel is stored as exact integer Sahm (1 Feddan = 24 Qirat = 576 Sahm) to eliminate floating-point drift. Tracks fractional tenant allocations, overdue installments, and a dedicated Collector Rent Custody system until funds are formally settled back into family wallets.</span>
+              </p>
+              <ul class="spec-list">
+                <li><span class="ar">توزيع بصري لنسب إشغال وتأجير كل قطعة أرض مع شريط ملوّن لكل مستأجر.</span><span class="en">Visual proportional bar showing exact tenant allocation per parcel.</span></li>
+                <li><span class="ar">تحصيل وتسوية عُهدة الإيجار عبر دوال <bdi dir="ltr">RPC</bdi> ذرية بمفاتيح منع التكرار (<bdi dir="ltr">Idempotency</bdi>).</span><span class="en">Atomic server-side rent collection &amp; custody settlement with idempotency keys.</span></li>
+                <li><span class="ar">فصل كامل بين «أراضي العيلة» المشتركة و«أراضيّ الشخصية».</span><span class="en">Separate Family Lands and Personal Lands scopes enforced by PostgreSQL RLS.</span></li>
+              </ul>
+            </div>
+            <div class="pillar-media">
+              <button type="button" class="shot-trigger" data-lightbox-index="9" aria-label="Enlarge Agricultural Lands screen">
+                <img src="screenshots/10-lands-rentals.png" alt="Agricultural Lands and Rentals Screen" width="540" height="1205" loading="lazy" />
+              </button>
+            </div>
+          </article>
+
+          <!-- Panel 3: Nuqta -->
+          <article class="pillar-panel" id="pillar-nuqta" role="tabpanel" hidden>
+            <div class="pillar-text">
+              <h3>
+                <span class="ar">سجل نُقط الأفراح المتبادل + تصوير الدفتر + استيراد إكسل</span>
+                <span class="en">Mutual Wedding Nuqta Ledger, Bulk Excel Import &amp; Notebook OCR</span>
+              </h3>
+              <p>
+                <span class="ar">واجهة متكاملة لحساب «نقطنا» مقابل «نقطونا» مع شريط مقارنة فوري يوضح الفرق لكل شخص ومناسبة، مع 3 طرق إدخال سريعة: الإضافة الفردية، الإدخال الجماعي، رفع ملف <bdi dir="ltr">Excel / CSV</bdi>، وتصوير دفتر النقطة الورقي لاستخراج الأسماء والمبالغ بموافقة خصوصية صريحة.</span>
+                <span class="en">Bidirectional ledger comparing what you gifted vs. what you received per contact with instant net comparison bars. Supports single entry, batch entry, CSV/Excel import, and opt-in Gemini Vision notebook photo extraction with explicit user consent.</span>
+              </p>
+              <ul class="spec-list">
+                <li><span class="ar">فلاتر فورية: «نقطوك أكتر»، «نقطتهم أكتر»، وبحث بالاسم أو رقم الهاتف.</span><span class="en">Instant filters for mutual balance direction plus name/phone search.</span></li>
+                <li><span class="ar">حماية خصوصية كاملة في تصوير الدفتر: لا يُرسل أي ملف بدون إذن صريح ومفتاح المستخدم.</span><span class="en">Zero silent cloud OCR — notebook scanning enforces explicit consent &amp; user-controlled keys.</span></li>
+                <li><span class="ar">اتصال مباشر من سجل الشخص وربط تلقائي بالمعاملات المالية.</span><span class="en">Direct dial action per contact and synchronized ledger entries.</span></li>
+              </ul>
+            </div>
+            <div class="pillar-media">
+              <button type="button" class="shot-trigger" data-lightbox-index="10" aria-label="Enlarge Wedding Nuqta screen">
+                <img src="screenshots/11-wedding-nuqta.png" alt="Wedding Nuqta Mutual Ledger Screen" width="540" height="1205" loading="lazy" />
+              </button>
+            </div>
+          </article>
+
+          <!-- Panel 4: Multi-Family -->
+          <article class="pillar-panel" id="pillar-family" role="tabpanel" hidden>
+            <div class="pillar-text">
+              <h3>
+                <span class="ar">إنشاء حتى <bdi dir="ltr">3</bdi> عيلات والانضمام حتى <bdi dir="ltr">10</bdi> مع خصوصية محكمة</span>
+                <span class="en">Up to 3 Created Families &amp; 10 Active Memberships with Hard Quotas</span>
+              </h3>
+              <p>
+                <span class="ar">تنقّل بين عيلاتك بضغطة واحدة من شيت «عيلاتي» مع نظام صلاحيات لكل وحدة (عرض / تعديل)، وموافقة مدير العيلة أو الانضمام الفوري بكود دعوة قابل للتدوير، وقفل مستقل بالـ <bdi dir="ltr">PIN</bdi> والبصمة لكل عيلة، وحماية كاملة على السيرفر ضد السبام وتخمين الأكواد.</span>
+                <span class="en">Switch workspaces seamlessly from the My Families sheet with per-module access levels, instant or admin-approved join modes, rotatable invite codes, per-family biometric/PIN gates, and database-enforced anti-flood &amp; brute-force throttling.</span>
+              </p>
+              <ul class="spec-list">
+                <li><span class="ar">حساباتك ومعاملاتك الشخصية مخفية افتراضياً عن الكل حتى تختار بالاسم من يراها في «المشاركة مع العيلة».</span><span class="en">Personal ledgers are hidden by default — opt-in read-only sharing per named family member.</span></li>
+                <li><span class="ar">أقفال <bdi dir="ltr">pg_advisory_xact_lock</bdi> وحدود <bdi dir="ltr">PT429</bdi> لمنع تجاوز الحد (<bdi dir="ltr">3</bdi> عيلات منشأة / <bdi dir="ltr">30</bdi> عضو) أو هجمات <bdi dir="ltr">Brute-Force</bdi>.</span><span class="en">Ordered Postgres advisory locks and PT429 rate limits enforce caps (3 created / 30 members) and throttle brute-force guesses.</span></li>
+                <li><span class="ar">استبدال سجل التنقل بـ <bdi dir="ltr">AppNavigationHistory</bdi> حقيقي يُرجعك للشاشة السابقة بدقة.</span><span class="en">Full multi-screen back stack (AppNavigationHistory) with Android 14+ predictive back support.</span></li>
+              </ul>
+            </div>
+            <div class="pillar-media pillar-media-dual">
+              <button type="button" class="shot-trigger" data-lightbox-index="6" aria-label="Enlarge Family Hub screen">
+                <img src="screenshots/07-family-hub.png" alt="Multi-Family Hub Screen" width="540" height="1205" loading="lazy" />
+              </button>
+              <button type="button" class="shot-trigger" data-lightbox-index="7" aria-label="Enlarge Family Quota Switcher screen">
+                <img src="screenshots/08-family-quota-switcher.png" alt="Family Switcher with 3-Family Quota" width="540" height="1205" loading="lazy" />
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Engineering Architecture & Production Hardening -->
+    <section id="architecture" class="section-band section-emerald">
+      <div class="shell">
+        <div class="section-header-row">
+          <div>
+            <h2>
+              <span class="ar">معمارية إنتاجية مصمّمة لـ <bdi dir="ltr">Zero Data Loss</bdi> والتوسع</span>
+              <span class="en">Production Architecture Engineered for Zero Data Loss &amp; Scale</span>
+            </h2>
+            <p class="section-desc section-desc-light">
+              <span class="ar">كل عملية مالية تُكتب محلياً أولاً في <bdi dir="ltr">SQLite v4 WAL</bdi>، وتُضغط في طابور <bdi dir="ltr">FIFO Outbox</bdi> (حتى <bdi dir="ltr">30</bdi> عملية في طلب واحد)، وتُراجع على السيرفر عبر <bdi dir="ltr">PostgreSQL RLS</bdi> ودوال ذرية بمفاتيح منع التكرار.</span>
+              <span class="en">Every financial write commits locally to SQLite v4 WAL, compacts into a durable FIFO Outbox (up to 30 ops per batch), and reconciles against PostgreSQL 16 Row-Level Security and atomic idempotent RPCs.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Clean Authored Inline Architecture Diagram (Crisp at any DPI, RTL/LTR safe) -->
+        <div class="arch-diagram-wrap" dir="ltr" role="img" aria-label="Mo-Finance Offline-First Sync & Zero-Trust Cloud Architecture Diagram">
+          <svg viewBox="0 0 1120 340" class="arch-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Layer 1: Android Client -->
+            <rect x="16" y="20" width="330" height="300" rx="18" fill="rgba(255,255,255,0.06)" stroke="rgba(217,176,90,0.45)" stroke-width="1.5"/>
+            <text x="36" y="52" fill="#D9B05A" font-family="Readex Pro, sans-serif" font-size="14" font-weight="700">ANDROID CLIENT (KOTLIN + COMPOSE)</text>
+
+            <rect x="36" y="72" width="290" height="58" rx="12" fill="rgba(11,18,15,0.65)" stroke="rgba(247,241,230,0.22)"/>
+            <text x="52" y="96" fill="#F7F1E6" font-family="Readex Pro, sans-serif" font-size="13" font-weight="600">Adaptive UI + On-Device Intelligence</text>
+            <text x="52" y="116" fill="#B5BEB6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">SmartCategoryClassifier • NotificationListener • PIN/Biometric</text>
+
+            <rect x="36" y="148" width="290" height="62" rx="12" fill="rgba(11,18,15,0.65)" stroke="rgba(247,241,230,0.22)"/>
+            <text x="52" y="172" fill="#F7F1E6" font-family="Readex Pro, sans-serif" font-size="13" font-weight="600">SQLite v4 (WAL) + FIFO SyncOutbox</text>
+            <text x="52" y="192" fill="#B5BEB6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">Int64 Piaster Ledger • Cursors • Optimistic Rollback Safety</text>
+
+            <rect x="36" y="228" width="290" height="72" rx="12" fill="rgba(62,161,120,0.22)" stroke="#3EA178" stroke-width="1.3"/>
+            <text x="52" y="254" fill="#9BE3BD" font-family="Readex Pro, sans-serif" font-size="13" font-weight="700">SyncEngine + OutboxCompactor</text>
+            <text x="52" y="274" fill="#ECE6D9" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">30-op rpc_push_batch • rpc_sync_head Short-Circuit</text>
+            <text x="52" y="290" fill="#ECE6D9" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">Mutex JWT Refresh • PT429 FIFO Pause &amp; Conflict UI</text>
+
+            <!-- Connectors 1 -> 2 -->
+            <path d="M346 175 H412" stroke="#D9B05A" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="416,175 406,170 406,180" fill="#D9B05A"/>
+            <text x="352" y="164" fill="#D9B05A" font-family="Readex Pro, sans-serif" font-size="10.5">Ktor HTTPS</text>
+
+            <path d="M412 264 H350" stroke="#9BE3BD" stroke-width="2"/>
+            <polygon points="346,264 356,259 356,269" fill="#9BE3BD"/>
+            <text x="352" y="254" fill="#9BE3BD" font-family="Readex Pro, sans-serif" font-size="10.5">Delta / WS</text>
+
+            <!-- Layer 2: Supabase Zero-Trust Cloud -->
+            <rect x="416" y="20" width="356" height="300" rx="18" fill="rgba(255,255,255,0.06)" stroke="rgba(155,227,189,0.45)" stroke-width="1.5"/>
+            <text x="436" y="52" fill="#9BE3BD" font-family="Readex Pro, sans-serif" font-size="14" font-weight="700">SUPABASE ZERO-TRUST BACKEND</text>
+
+            <rect x="436" y="72" width="316" height="62" rx="12" fill="rgba(11,18,15,0.65)" stroke="rgba(247,241,230,0.22)"/>
+            <text x="452" y="96" fill="#F7F1E6" font-family="Readex Pro, sans-serif" font-size="13" font-weight="600">Supabase Auth (Google + Email OTP)</text>
+            <text x="452" y="116" fill="#B5BEB6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">Credential Manager • Scoped JWTs • Account Deletion RPC</text>
+
+            <rect x="436" y="150" width="316" height="74" rx="12" fill="rgba(217,176,90,0.16)" stroke="#D9B05A" stroke-width="1.3"/>
+            <text x="452" y="174" fill="#F7F1E6" font-family="Readex Pro, sans-serif" font-size="13" font-weight="700">PostgreSQL 16 + RLS (20+ Tables)</text>
+            <text x="452" y="194" fill="#ECE6D9" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">Atomic SECURITY DEFINER RPCs • Idempotency Keys</text>
+            <text x="452" y="211" fill="#ECE6D9" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">Advisory Locks • PT429 Anti-Flood Rate Limits &amp; Quotas</text>
+
+            <rect x="436" y="240" width="316" height="60" rx="12" fill="rgba(11,18,15,0.65)" stroke="rgba(247,241,230,0.22)"/>
+            <text x="452" y="264" fill="#F7F1E6" font-family="Readex Pro, sans-serif" font-size="13" font-weight="600">Realtime WebSockets + Edge Cache</text>
+            <text x="452" y="284" fill="#B5BEB6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">Family Change Stream • market-rates (15-Min Gold/FX)</text>
+
+            <!-- Connectors 2 -> 3 -->
+            <path d="M772 104 H828" stroke="rgba(247,241,230,0.5)" stroke-width="1.75" stroke-dasharray="4 4"/>
+            <polygon points="832,104 822,99 822,109" fill="rgba(247,241,230,0.65)"/>
+
+            <path d="M772 258 H828" stroke="rgba(247,241,230,0.5)" stroke-width="1.75" stroke-dasharray="4 4"/>
+            <polygon points="832,258 822,253 822,263" fill="rgba(247,241,230,0.65)"/>
+
+            <!-- Layer 3: Delivery & Quality Gates -->
+            <rect x="832" y="20" width="272" height="300" rx="18" fill="rgba(255,255,255,0.06)" stroke="rgba(247,241,230,0.28)" stroke-width="1.5"/>
+            <text x="850" y="52" fill="#ECE6D9" font-family="Readex Pro, sans-serif" font-size="14" font-weight="700">ECOSYSTEM &amp; CI GATES</text>
+
+            <rect x="850" y="72" width="236" height="66" rx="12" fill="rgba(11,18,15,0.65)" stroke="rgba(247,241,230,0.22)"/>
+            <text x="866" y="96" fill="#F7F1E6" font-family="Readex Pro, sans-serif" font-size="13" font-weight="600">Vercel Web Portal</text>
+            <text x="866" y="116" fill="#B5BEB6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">Auth Confirm • Password Reset</text>
+            <text x="866" y="131" fill="#B5BEB6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">Privacy Policy • Account Deletion</text>
+
+            <rect x="850" y="154" width="236" height="68" rx="12" fill="rgba(11,18,15,0.65)" stroke="rgba(247,241,230,0.22)"/>
+            <text x="866" y="178" fill="#F7F1E6" font-family="Readex Pro, sans-serif" font-size="13" font-weight="600">In-App Direct Updater</text>
+            <text x="866" y="198" fill="#B5BEB6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">GitHub Releases JSON Feed</text>
+            <text x="866" y="213" fill="#B5BEB6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">SHA-256 Verified APK Install</text>
+
+            <rect x="850" y="238" width="236" height="62" rx="12" fill="rgba(11,18,15,0.65)" stroke="rgba(247,241,230,0.22)"/>
+            <text x="866" y="262" fill="#F7F1E6" font-family="Readex Pro, sans-serif" font-size="13" font-weight="600">GitHub Actions CI</text>
+            <text x="866" y="282" fill="#B5BEB6" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5">Play / Direct / FOSS Gates + R8</text>
+          </svg>
+        </div>
+
+        <!-- Editorial Engineering Specification Ledger (No Generic Card Grid) -->
+        <div class="spec-ledger">
+          <div class="ledger-row">
+            <div class="ledger-key">
+              <span class="ar">المزامنة أوفلاين-أولاً</span>
+              <span class="en">Offline-First Delta Sync</span>
+            </div>
+            <div class="ledger-val">
+              <span class="ar">ضغط حتى <bdi dir="ltr">30</bdi> عملية في طلب <bdi dir="ltr">rpc_push_batch</bdi> واحد، وفحص خفيف عبر <bdi dir="ltr">rpc_sync_head</bdi>، وتوقف فوري يحافظ على ترتيب <bdi dir="ltr">FIFO</bdi> عند حدوث <bdi dir="ltr">PT429</bdi> أو انقطاع الشبكة، مع شاشة واضحة لحل تعارضات التعديل.</span>
+              <span class="en">Compacts up to 30 operations into one rpc_push_batch round-trip, skips redundant pulls via rpc_sync_head, halts FIFO draining on transient PT429 limits, and resolves version conflicts safely.</span>
+            </div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-key">
+              <span class="ar">أمان <bdi dir="ltr">Zero-Trust</bdi> ومقاومة السبام</span>
+              <span class="en">Zero-Trust &amp; Anti-Flood</span>
+            </div>
+            <div class="ledger-val">
+              <span class="ar">سياسات <bdi dir="ltr">PostgreSQL RLS</bdi> على أكثر من <bdi dir="ltr">20</bdi> جدولاً، وتعقيم مزدوج لكل مدخلات النص (<bdi dir="ltr">InputSanitizer</bdi> + <bdi dir="ltr">clean_input_text</bdi>)، وحظر لمحاولات تخمين كود الدعوة بعد <bdi dir="ltr">10</bdi> محاولات/ساعة، وحدود إدخال على <bdi dir="ltr">23</bdi> جدولاً.</span>
+              <span class="en">PostgreSQL RLS across 20+ tables, dual-layer text sanitization (InputSanitizer + clean_input_text), persisted brute-force throttling on invite codes (10/hr → PT429), and bounded quotas across 23 tables.</span>
+            </div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-key">
+              <span class="ar">التقاط البنوك بدون إذن <bdi dir="ltr">SMS</bdi></span>
+              <span class="en">Zero-SMS Bank Capture</span>
+            </div>
+            <div class="ledger-val">
+              <span class="ar">خدمة <bdi dir="ltr">NotificationListenerService</bdi> اختيارية تعمل محلياً بالكامل لقراءة إشعارات البنك الأهلي وبنك مصر و<bdi dir="ltr">CIB</bdi> وإنستاباي وفودافون كاش دون طلب إذن <bdi dir="ltr">READ_SMS</bdi> أو رفع أي رسالة للسحابة.</span>
+              <span class="en">Opt-in local NotificationListenerService parses NBE, Banque Misr, CIB, InstaPay, and Vodafone Cash alerts 100% on-device with zero READ_SMS permission and zero cloud uploads.</span>
+            </div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-key">
+              <span class="ar">نظام التصميم والوصولية</span>
+              <span class="en">WCAG AA &amp; Accessibility</span>
+            </div>
+            <div class="ledger-val">
+              <span class="ar">هوية «الدفتر العائلي المصري» بخطي <bdi dir="ltr">IBM Plex Sans Arabic</bdi> و<bdi dir="ltr">Readex Pro</bdi> وعزل <bdi dir="ltr">Unicode Bidi</bdi>، وتباين <bdi dir="ltr">WCAG AA</bdi> فاتح وداكن، واستجابة كاملة للخط الكبير <bdi dir="ltr">1.3×</bdi> وشاشات التابلت (<bdi dir="ltr">NavigationRail</bdi>).</span>
+              <span class="en">Egyptian Family Ledger design system with IBM Plex Sans Arabic + Readex Pro tabular numerals, Unicode Bidi isolation, WCAG AA light &amp; dark tokens, 1.3× dynamic font scale safety, and tablet NavigationRail.</span>
+            </div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-key">
+              <span class="ar">التوزيع والاختبار الآلي</span>
+              <span class="en">3-Flavor CI &amp; Verification</span>
+            </div>
+            <div class="ledger-val">
+              <span class="ar"><bdi dir="ltr">3</bdi> قنوات بناء (<bdi dir="ltr">Play AAB</bdi>، <bdi dir="ltr">Direct APK</bdi> بتحديث داخلي يتحقق من <bdi dir="ltr">SHA-256</bdi>، و<bdi dir="ltr">FOSS</bdi> خالية تماماً من خدمات <bdi dir="ltr">Google Play</bdi>) مع <bdi dir="ltr">456</bdi> اختبار وحدة و<bdi dir="ltr">4/4</bdi> اختبارات <bdi dir="ltr">Compose E2E</bdi>.</span>
+              <span class="en">Three Gradle channels (Play AAB, Direct APK with SHA-256 self-updater, and pure GMS-free FOSS APK) verified by GitHub Actions manifest/classpath gates, 456 unit tests, and 4/4 instrumented Compose E2E suites.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Curated 17-Screen Gallery with Native Lightbox -->
+    <section id="gallery" class="section-band">
+      <div class="shell">
+        <div class="gallery-header">
+          <div>
+            <h2>
+              <span class="ar">معرض الشاشات الحقيقية من التطبيق</span>
+              <span class="en">Real App Screen Gallery</span>
+            </h2>
+            <p class="section-desc">
+              <span class="ar">جميع الصور ملتقطة مباشرة من <bdi dir="ltr">Android 16</bdi> (<bdi dir="ltr">1280×2856</bdi>) — اضغط على أي شاشة لعرضها بالحجم الكامل والتنقل بينها بلوحة المفاتيح.</span>
+              <span class="en">Every screen is an unedited capture from Android 16 (1280×2856) — select any screen to inspect full-size with keyboard navigation.</span>
+            </p>
+          </div>
+
+          <div class="gallery-filters" role="group" aria-label="Filter screenshots by category">
+            <button type="button" class="filter-chip is-active" data-filter="all">
+              <span class="ar">الكل (<bdi dir="ltr">17</bdi>)</span>
+              <span class="en">All (17)</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="finance">
+              <span class="ar">المالية والذكي</span>
+              <span class="en">Finance &amp; AI</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="family">
+              <span class="ar">العيلة والثروة</span>
+              <span class="en">Family &amp; Wealth</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="security">
+              <span class="ar">الأمان والداكن</span>
+              <span class="en">Security &amp; Dark</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Populated cleanly via progressive JS + static semantic fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Download & Portfolio Close -->
+    <section class="section-band section-close">
+      <div class="shell close-box">
+        <div class="close-copy">
+          <h2>
+            <span class="ar">جرّب <bdi dir="ltr">Mo-Finance</bdi> بنفسك الآن</span>
+            <span class="en">Experience Mo-Finance on Android</span>
+          </h2>
+          <p>
+            <span class="ar">نزّل أحدث نسخة <bdi dir="ltr">APK</bdi> موقّعة وجرّب الوضع التجريبي المحلي المعزول فوراً بدون تسجيل، أو سجّل بحساب <bdi dir="ltr">Google</bdi> والبريد الإلكتروني لتجربة المزامنة السحابية والعمل العائلي اللحظي.</span>
+            <span class="en">Download the signed APK to explore the isolated Local Demo Mode instantly with no account required, or sign in with Google / Email to test real-time multi-family cloud sync.</span>
+          </p>
+        </div>
+
+        <div class="close-actions">
+          <a class="btn btn-gold" href="https://github.com/Mohamedredaaa/mo-finance-releases/releases/latest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span class="ar">تحميل <bdi dir="ltr">Mo-Finance.apk</bdi></span>
+            <span class="en">Download Mo-Finance.apk</span>
+          </a>
+          <a class="btn btn-surface-outline" href="https://github.com/Mohamedredaaa/mo-finance-releases" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span class="ar">صفحة الإصدارات على <bdi dir="ltr">GitHub</bdi></span>
+            <span class="en">View on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img src="screenshots/logo.png" alt="" width="28" height="28" loading="lazy" />
+        <span>
+          <span class="ar">© <bdi dir="ltr">2026 Mo-Finance</bdi> • تطوير <strong>محمد رضا</strong></span>
+          <span class="en">© 2026 Mo-Finance • Engineered by <strong>Mohamed Reda</strong></span>
+        </span>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/Mohamedredaaa" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://myfinance-eg.vercel.app" target="_blank" rel="noopener noreferrer">
+          <span class="ar">الموقع الرئيسي</span>
+          <span class="en">Web Portal</span>
+        </a>
+        <a href="https://myfinance-eg.vercel.app/privacy" target="_blank" rel="noopener noreferrer">
+          <span class="ar">سياسة الخصوصية</span>
+          <span class="en">Privacy Policy</span>
+        </a>
+        <a href="mailto:moamer1477@gmail.com"><bdi dir="ltr">moamer1477@gmail.com</bdi></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Lightbox Dialog (Light-Dismiss + Scroll Containment) -->
+  <dialog id="screenLightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <div class="lightbox-meta">
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDesc"></p>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" id="lightboxPrev" class="ctrl-btn icon-only" aria-label="Previous screenshot">
+            <svg class="dir-mirror" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <span id="lightboxCounter" class="lightbox-counter"><bdi dir="ltr">1 / 17</bdi></span>
+          <button type="button" id="lightboxNext" class="ctrl-btn icon-only" aria-label="Next screenshot">
+            <svg class="dir-mirror" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" id="lightboxClose" class="ctrl-btn icon-only" aria-label="Close preview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="screenshots/01-dashboard-light.png" alt="Mo-Finance screen preview" width="540" height="1205" loading="lazy" fetchpriority="low" />
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
