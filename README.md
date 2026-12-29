@@ -33,6 +33,7 @@
 </p>
 
 <p>
+  <a href="https://mohamedredaaa.github.io/mo-finance-releases/">Live Interactive Showcase</a> •
   <a href="#screenshots-showcase">Screenshots</a> •
   <a href="#key-engineering-strengths">Engineering Strengths</a> •
   <a href="#system-architecture">Architecture</a> •
@@ -49,13 +50,13 @@
 
 **Mo-Finance** is a production-grade, native Android (Jetpack Compose) financial management platform built around **strict personal privacy** paired with **real-time multi-family collaboration**. Engineered for real Egyptian and regional household workflows, it unifies multi-currency personal wallets, budgets, debts, savings, and on-device smart expense categorization with shared family wealth modules rarely served well by generic finance apps: **Zakat with live Gold/Silver/FX pricing**, **agricultural land ownership & rent custody (Feddan / Qirat / Sahm)**, and **Wedding Nuqta mutual ledgers** with notebook scanning.
 
-> **Repository Role:** This public repository hosts the **product showcase, verified release binaries (`Mo-Finance.apk`), and SHA-256 in-app update manifest (`version-release.json`)** for Mo-Finance. The application source code is maintained privately.
+> **Repository Role:** This public repository is the official home of the **Mo-Finance Interactive Showcase ([GitHub Pages](https://mohamedredaaa.github.io/mo-finance-releases/))**, **verified Android release binaries (`Mo-Finance.apk`)**, and **SHA-256 in-app update manifests (`version-release.json`)**. Application source code is maintained in a separate private engineering repository.
 
 ---
 
 ## Screenshots Showcase
 
-> Every screen below is a **real, unedited capture** from Android 16 (`medium_phone`, 1280×2856) verified by Mo-Finance's automated Compose E2E suite.
+> Every screen below is a **real, unedited capture** from Android 16 (`medium_phone`, 1280×2856) verified by Mo-Finance's automated Compose E2E suite. Explore them interactively with live demos at [**mohamedredaaa.github.io/mo-finance-releases**](https://mohamedredaaa.github.io/mo-finance-releases/).
 
 ### 1. Core Personal Finance & On-Device Intelligence
 
@@ -66,31 +67,54 @@
       <sub><b>Dashboard Hero (Light)</b><br />Total balance, explicit Cash vs. Banks pills, Period Net &amp; KPIs</sub>
     </td>
     <td align="center" width="25%">
-      <img src="screenshots/02-dashboard-dark.png" width="210" alt="Dashboard Dark Mode" /><br />
-      <sub><b>Deep Forest Dark Mode</b><br />WCAG AA verified emerald &amp; gold tokens across every surface</sub>
-    </td>
-    <td align="center" width="25%">
       <img src="screenshots/03-quick-add-smart-cat.png" width="210" alt="Quick Add with Auto-Categorization" /><br />
-      <sub><b>Offline Auto-Categorization</b><br />Typing details auto-selects category (<code>✨ تلقائي</code>) in &lt;1ms</sub>
+      <sub><b>Offline Auto-Categorization</b><br />Typing details auto-selects category (<code>تلقائي</code>) in &lt;1ms</sub>
     </td>
     <td align="center" width="25%">
       <img src="screenshots/04-transactions-ledger.png" width="210" alt="Distilled Transactions Ledger" /><br />
-      <sub><b>Distilled Ledger</b><br />Collapsible search, bulk entry, per-member family sharing</sub>
+      <sub><b>Distilled Ledger</b><br />Collapsible search, bulk entry &amp; selective family sharing</sub>
     </td>
-  </tr>
-</table>
-
-### 2. Smart Filtering, Analytics, Security & Zero-SMS Capture
-
-<table>
-  <tr>
     <td align="center" width="25%">
       <img src="screenshots/05-calendar-range-filter.png" width="210" alt="Unified Calendar Range Filter" /><br />
       <sub><b>Unified Mini-Calendar</b><br />1-tap presets + single day &amp; guided 2-step From → To range</sub>
     </td>
+  </tr>
+</table>
+
+### 2. Multi-Family Collaboration & Regional Wealth Modules
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="screenshots/07-family-hub.png" width="210" alt="Multi-Family Hub" /><br />
+      <sub><b>Multi-Family Hub</b><br />Shared Zakat pool, lands rent custody &amp; Nuqta pillars</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="screenshots/09-zakat-live-rates.png" width="210" alt="Zakat Calculator with Live Market Rates" /><br />
+      <sub><b>Zakat &amp; Live Market Rates</b><br />Auto-refreshing 24K/21K/18K Gold, Silver, USD &amp; SAR Nisab</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="screenshots/10-lands-rentals.png" width="210" alt="Agricultural Lands and Rentals" /><br />
+      <sub><b>Agricultural Lands</b><br />Exact Feddan/Qirat/Sahm splits, contracts &amp; tenant tracking</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="screenshots/11-wedding-nuqta.png" width="210" alt="Wedding Nuqta Mutual Ledger" /><br />
+      <sub><b>Wedding Nuqta</b><br />Mutual balance bar, bulk entry, Excel import &amp; notebook scan</sub>
+    </td>
+  </tr>
+</table>
+
+### 3. Analytics, Quotas, Security & Zero-SMS Capture
+
+<table>
+  <tr>
     <td align="center" width="25%">
       <img src="screenshots/06-analytics-donut.png" width="210" alt="Expense Donut and Anomaly Detection" /><br />
       <sub><b>Analytics &amp; Anomalies</b><br />Distinct-color category donut, ranked bars &amp; ≥1.8× alerts</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="screenshots/08-family-quota-switcher.png" width="210" alt="Family Switcher with 3-Family Quota" /><br />
+      <sub><b>Family Switcher &amp; Quotas</b><br />Create up to 3 families, join up to 10 with instant/approval modes</sub>
     </td>
     <td align="center" width="25%">
       <img src="screenshots/12-biometric-pin-lock.png" width="210" alt="Biometric and PIN Security Gate" /><br />
@@ -103,37 +127,14 @@
   </tr>
 </table>
 
-### 3. Multi-Family Collaboration & Regional Wealth Modules
-
-<table>
-  <tr>
-    <td align="center" width="25%">
-      <img src="screenshots/07-family-hub.png" width="210" alt="Multi-Family Hub" /><br />
-      <sub><b>Multi-Family Hub</b><br />Shared Zakat pool, lands rent custody &amp; Nuqta pillars</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/08-family-quota-switcher.png" width="210" alt="Family Switcher with 3-Family Quota" /><br />
-      <sub><b>Family Switcher &amp; Quotas</b><br />Create up to 3 families, join up to 10 with instant/approval modes</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/09-zakat-live-rates.png" width="210" alt="Zakat Calculator with Live Market Rates" /><br />
-      <sub><b>Zakat &amp; Live Market Rates</b><br />Auto-refreshing 24K/21K/18K Gold, Silver, USD &amp; SAR Nisab</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/10-lands-rentals.png" width="210" alt="Agricultural Lands and Rentals" /><br />
-      <sub><b>Agricultural Lands</b><br />Exact Feddan/Qirat/Sahm splits, contracts &amp; tenant tracking</sub>
-    </td>
-  </tr>
-</table>
-
 <details>
-<summary><b>More Screens: Wedding Nuqta, Dark Mode Ledger &amp; Quick Add, 1.3× Large Font Accessibility, and Auth</b></summary>
+<summary><b>More Screens: Deep Forest Dark Mode &amp; 1.3× Large Font Accessibility</b></summary>
 <br />
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="screenshots/11-wedding-nuqta.png" width="210" alt="Wedding Nuqta Mutual Ledger" /><br />
-      <sub><b>Wedding Nuqta</b><br />Mutual balance bar, bulk entry, Excel import &amp; notebook scan</sub>
+      <img src="screenshots/02-dashboard-dark.png" width="210" alt="Dashboard Dark Mode" /><br />
+      <sub><b>Deep Forest Dark Mode</b><br />WCAG AA verified emerald &amp; gold tokens across every surface</sub>
     </td>
     <td align="center" width="25%">
       <img src="screenshots/14-transactions-dark.png" width="210" alt="Transactions Dark Mode" /><br />
@@ -146,12 +147,6 @@
     <td align="center" width="25%">
       <img src="screenshots/16-accessibility-large-font.png" width="210" alt="1.3x Dynamic Font Scale" /><br />
       <sub><b>1.3× Large Font Scale</b><br />Auto-stacks hero metrics &amp; wraps pills with zero clipping</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="4">
-      <img src="screenshots/17-unified-auth.png" width="210" alt="Unified Bilingual Auth Screen" /><br />
-      <sub><b>Unified Bilingual Auth</b> — Google Credential Manager, Email + OTP verification, password recovery &amp; isolated local Demo Mode</sub>
     </td>
   </tr>
 </table>
@@ -244,6 +239,6 @@ flowchart TB
 
 <div align="center">
 
-Built by **[Mohamed Reda](https://github.com/Mohamedredaaa)** • [Web Portal](https://myfinance-eg.vercel.app) • [Privacy Policy](https://myfinance-eg.vercel.app/privacy) • [Download Latest Release](https://github.com/Mohamedredaaa/mo-finance-releases/releases/latest)
+Built by **[Mohamed Reda](https://github.com/Mohamedredaaa)** • [Interactive Showcase](https://mohamedredaaa.github.io/mo-finance-releases/) • [Web Portal](https://myfinance-eg.vercel.app) • [Privacy Policy](https://myfinance-eg.vercel.app/privacy) • [Download Latest Release](https://github.com/Mohamedredaaa/mo-finance-releases/releases/latest)
 
 </div>
