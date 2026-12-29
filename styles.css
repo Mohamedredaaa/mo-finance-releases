@@ -442,8 +442,9 @@ html[lang="en"] .hero-copy h1 {
 .proof-rail {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, auto));
-  gap: 14px 22px;
-  margin: 28px 0 0;
+  justify-content: space-between;
+  gap: 14px 16px;
+  margin: 26px 0 0;
   padding-block-start: 18px;
   border-block-start: 1px solid rgba(247, 241, 230, 0.22);
 }
@@ -456,7 +457,7 @@ html[lang="en"] .hero-copy h1 {
 
 .proof-item dd {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: #FFFFFF;
 }

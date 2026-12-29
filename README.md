@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="screenshots/hero-banner.png" alt="Mo-Finance — Offline-First Personal & Multi-Family Financial Ledger" width="100%" />
+<img src="screenshots/hero-banner.png" alt="Mo-Finance — Saudi-Ready Offline-First Personal, Family &amp; Agricultural/Residential Rental Platform" width="100%" />
 
 <br />
 <br />
 
 # Mo-Finance
 
-**Offline-First Personal & Multi-Family Financial Platform for Android**  
-*الإدارة المالية الشخصية والعائلية بخصوصية كاملة ومزامنة لحظية أوفلاين-أولاً*
+**Saudi-Ready Offline-First Personal Finance, Family Wealth & Agricultural/Residential Rental Platform for Android**  
+*الإدارة المالية الشخصية والعائلية، وإدارة الأراضي والإيجارات لكافة المشاريع الزراعية والسكنية للسوق السعودي والخليجي*
 
 <p>
   <a href="https://mohamedredaaa.github.io/mo-finance-releases/">
@@ -48,7 +48,7 @@
 
 ## About Mo-Finance
 
-**Mo-Finance** is a production-grade, native Android (Jetpack Compose) financial management platform built around **strict personal privacy** paired with **real-time multi-family collaboration**. Engineered for real Egyptian and regional household workflows, it unifies multi-currency personal wallets, budgets, debts, savings, and on-device smart expense categorization with shared family wealth modules rarely served well by generic finance apps: **Zakat with live Gold/Silver/FX pricing**, **agricultural land ownership & rent custody (Feddan / Qirat / Sahm)**, and **Wedding Nuqta mutual ledgers** with notebook scanning.
+**Mo-Finance** is a production-grade, native Android (Jetpack Compose) financial and asset management platform designed for **Saudi & GCC individuals, families, landowners, and property managers**. Built around **strict personal privacy** paired with **real-time multi-family collaboration**, it unifies personal wallets, budgets, debts, savings, and on-device smart expense categorization with specialized modules for **managing lands and rentals across both agricultural and residential projects**, **Zakat with live Gold, Silver & Saudi Riyal (`SAR`) pricing**, **on-device Saudi bank notification capture (`Al Rajhi`, `SNB`, `STC Pay`)**, and **Al-Aniyah / occasion gifting ledgers**.
 
 > **Repository Role:** This public repository is the official home of the **Mo-Finance Interactive Showcase ([GitHub Pages](https://mohamedredaaa.github.io/mo-finance-releases/))**, **verified Android release binaries (`Mo-Finance.apk`)**, and **SHA-256 in-app update manifests (`version-release.json`)**. Application source code is maintained in a separate private engineering repository.
 
@@ -58,7 +58,30 @@
 
 > Every screen below is a **real, unedited capture** from Android 16 (`medium_phone`, 1280×2856) verified by Mo-Finance's automated Compose E2E suite. Explore them interactively with live demos at [**mohamedredaaa.github.io/mo-finance-releases**](https://mohamedredaaa.github.io/mo-finance-releases/).
 
-### 1. Core Personal Finance & On-Device Intelligence
+### 1. Agricultural & Residential Rentals, Live SAR Zakat & Family Governance
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="screenshots/10-lands-rentals.png" width="210" alt="Agricultural and Residential Lands and Rentals" /><br />
+      <sub><b>Agri &amp; Residential Rentals</b><br />Farms, plots &amp; residential units, tenant occupancy, leases &amp; arrears</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="screenshots/09-zakat-live-rates.png" width="210" alt="Zakat Calculator with Live SAR and Gold Rates" /><br />
+      <sub><b>Zakat &amp; Live SAR / Gold</b><br />Auto-refreshing 24K/21K/18K Gold, Silver, SAR &amp; crop Zakat (5%/10%)</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="screenshots/07-family-hub.png" width="210" alt="Multi-Family and Projects Hub" /><br />
+      <sub><b>Multi-Family &amp; Projects Hub</b><br />Shared rental custody settlements, Family Zakat &amp; Al-Aniyah pillars</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="screenshots/11-wedding-nuqta.png" width="210" alt="Al-Aniyah and Occasion Gifting Mutual Ledger" /><br />
+      <sub><b>Al-Aniyah &amp; Gifting Ledger</b><br />Mutual balance bar, bulk entry, Excel import &amp; opt-in notebook OCR</sub>
+    </td>
+  </tr>
+</table>
+
+### 2. Core Personal Finance & On-Device Intelligence
 
 <table>
   <tr>
@@ -81,48 +104,25 @@
   </tr>
 </table>
 
-### 2. Multi-Family Collaboration & Regional Wealth Modules
+### 3. Saudi Bank Capture, Analytics, Quotas & Biometric Security
 
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="screenshots/07-family-hub.png" width="210" alt="Multi-Family Hub" /><br />
-      <sub><b>Multi-Family Hub</b><br />Shared Zakat pool, lands rent custody &amp; Nuqta pillars</sub>
+      <img src="screenshots/13-bank-autocapture.png" width="210" alt="On-Device Saudi Bank Notification Auto-Capture" /><br />
+      <sub><b>Zero-SMS Saudi Bank Capture</b><br />Al Rajhi, SNB, STC Pay &amp; regional banks — 100% local, zero SMS perm</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="screenshots/09-zakat-live-rates.png" width="210" alt="Zakat Calculator with Live Market Rates" /><br />
-      <sub><b>Zakat &amp; Live Market Rates</b><br />Auto-refreshing 24K/21K/18K Gold, Silver, USD &amp; SAR Nisab</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/10-lands-rentals.png" width="210" alt="Agricultural Lands and Rentals" /><br />
-      <sub><b>Agricultural Lands</b><br />Exact Feddan/Qirat/Sahm splits, contracts &amp; tenant tracking</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/11-wedding-nuqta.png" width="210" alt="Wedding Nuqta Mutual Ledger" /><br />
-      <sub><b>Wedding Nuqta</b><br />Mutual balance bar, bulk entry, Excel import &amp; notebook scan</sub>
-    </td>
-  </tr>
-</table>
-
-### 3. Analytics, Quotas, Security & Zero-SMS Capture
-
-<table>
-  <tr>
     <td align="center" width="25%">
       <img src="screenshots/06-analytics-donut.png" width="210" alt="Expense Donut and Anomaly Detection" /><br />
       <sub><b>Analytics &amp; Anomalies</b><br />Distinct-color category donut, ranked bars &amp; ≥1.8× alerts</sub>
     </td>
     <td align="center" width="25%">
-      <img src="screenshots/08-family-quota-switcher.png" width="210" alt="Family Switcher with 3-Family Quota" /><br />
-      <sub><b>Family Switcher &amp; Quotas</b><br />Create up to 3 families, join up to 10 with instant/approval modes</sub>
+      <img src="screenshots/08-family-quota-switcher.png" width="210" alt="Family Switcher with 3-Space Quota" /><br />
+      <sub><b>Multi-Space Switcher</b><br />Create up to 3 family/property spaces, join up to 10 with role controls</sub>
     </td>
     <td align="center" width="25%">
       <img src="screenshots/12-biometric-pin-lock.png" width="210" alt="Biometric and PIN Security Gate" /><br />
-      <sub><b>App &amp; Per-Family Lock</b><br />4/6-digit PBKDF2 PIN + Android BiometricPrompt gate</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/13-bank-autocapture.png" width="210" alt="On-Device Bank Notification Auto-Capture" /><br />
-      <sub><b>Bank Auto-Capture</b><br />NBE, Banque Misr, CIB, InstaPay &amp; Vodafone Cash — zero SMS perm</sub>
+      <sub><b>App &amp; Per-Space Lock</b><br />4/6-digit PBKDF2 PIN + Android BiometricPrompt gate</sub>
     </td>
   </tr>
 </table>
@@ -156,12 +156,12 @@
 
 ## Key Engineering Strengths
 
-- **Offline-First Delta Sync Engine:** Instant optimistic writes to **SQLite v4 (WAL)** backed by a durable FIFO `SyncOutbox`, smart batch compaction (up to **30 operations in 1 `rpc_push_batch`** call), lightweight `rpc_sync_head` idle short-circuiting, optimistic concurrency conflict resolution, mutex-serialized JWT token refresh, and WebSocket Realtime sync.
-- **Zero-Trust Multi-Tenant Security:** Full **PostgreSQL Row-Level Security (RLS)** isolating personal wallets and ledgers from family spaces by default, explicit per-member read-only sharing (`المشاركة مع العيلة`), atomic `SECURITY DEFINER` financial RPCs with idempotency keys, deterministic advisory locks on family quotas (**max 3 created / 10 active / 30 members**), and rolling `PT429` anti-flood & brute-force rate limiting.
-- **On-Device Arabic & English Smart Categorization (`<1ms`):** 3-tier offline classifier combining Arabic prefix-aware custom category matching, personal ledger history learning with whole-phrase boundary guards, and a comprehensive Egyptian Arabic + English vocabulary across Quick Add, Bulk Entry, CSV import, and Bank Auto-Capture.
-- **Zero-SMS Bank Notification Capture & Biometric Lock:** Opt-in local `NotificationListenerService` parses alerts from NBE, Banque Misr, CIB, InstaPay, and Vodafone Cash entirely on-device without requesting `READ_SMS`, paired with PBKDF2-salted 4/6-digit PINs and Android `BiometricPrompt` for both app-wide and per-family locks.
-- **Exact Regional Financial Math:** Integer **piasters (`Long`)** for zero floating-point drift, exact Egyptian agricultural land math (**1 Feddan = 24 Qirat = 576 Sahm**), multi-currency Zakat with **15-minute edge-cached live Gold/Silver/USD/SAR rates**, and mutual Wedding Nuqta ledgers with Excel import and opt-in Gemini Vision notebook scanning.
-- **WCAG AA Bilingual Craft & Multi-Channel CI:** Custom **Egyptian Family Ledger** design system (`IBM Plex Sans Arabic` + `Readex Pro` tabular numerals + Unicode Bidi isolation), adaptive tablet `NavigationRail`, `1.3×` dynamic font resilience, and 3 CI-verified distribution flavors (`play`, `direct` with SHA-256 self-updater, and pure `foss` with zero Play Services).
+- **Agricultural & Residential Land & Rental Management:** Unified ledger covering farms, subdivided agricultural plots, residential apartments, villas, and rental compounds across isolated Personal and Family portfolios — complete with integer-exact math, proportional tenant occupancy bars, lease installment & arrears tracking, and atomic **Collector Rent Custody (`عُهد التحصيل`)** settlements.
+- **Zakat & Live Saudi Riyal (`SAR`) / Gold Market Rates:** Tracks 24K/21K/18K Gold, Silver, multi-currency cash (`SAR, AED, KWD, EGP, USD, EUR, GBP`), rental income, and **agricultural crop Zakat (`5% / 10%`)**, powered by a **15-minute edge-cached Supabase Edge Function** so 1M+ users share one upstream fetch.
+- **Zero-SMS Saudi & Regional Bank Capture + Biometric Lock:** Opt-in local `NotificationListenerService` parses alerts from **Al Rajhi Bank**, **Saudi National Bank (SNB)**, **STC Pay**, and regional banks/wallets 100% on-device with zero `READ_SMS` permission and automatic OTP rejection, paired with PBKDF2-salted 4/6-digit PINs and Android `BiometricPrompt`.
+- **Offline-First Delta Sync Engine:** Instant optimistic writes to **SQLite v4 (WAL)** backed by a durable FIFO `SyncOutbox` (stays 100% functional on remote farms or low-signal sites), smart batch compaction (up to **30 ops per `rpc_push_batch`**), `rpc_sync_head` idle short-circuiting, conflict resolution UI, and WebSocket Realtime sync.
+- **Zero-Trust Multi-Tenant Security:** Full **PostgreSQL Row-Level Security (RLS)** isolating personal wallets and properties from shared family spaces by default, explicit per-member read-only sharing (`المشاركة مع العيلة`), atomic `SECURITY DEFINER` RPCs with idempotency keys, advisory-locked quotas (**max 3 created / 10 active / 30 members**), and rolling `PT429` anti-flood & brute-force rate limiting.
+- **On-Device Arabic & English Smart Categorization (`<1ms`):** 3-tier offline classifier combining Arabic prefix-aware custom category matching, personal ledger history learning with whole-phrase boundary guards, and rich Arabic + English vocabulary across Quick Add, Bulk Entry, CSV import, and Bank Auto-Capture.
 
 ---
 
@@ -171,8 +171,8 @@
 flowchart TB
     subgraph Android["Android Client (Kotlin 2.3 + Jetpack Compose + Material 3)"]
         UI["Adaptive Compose UI<br/>RTL/LTR • Light/Dark • 1.3× Font Scale • NavRail"]
-        SMART["On-Device Intelligence<br/>SmartCategoryClassifier • Bank NotificationListener • Biometric/PIN"]
-        REPO["MyFinanceRepository + SQLite v4 (WAL)<br/>Int64 Piaster Ledger • FIFO SyncOutbox"]
+        SMART["On-Device Intelligence<br/>SmartCategoryClassifier • Al Rajhi / SNB / STC Pay Listener • Biometric/PIN"]
+        REPO["MyFinanceRepository + SQLite v4 (WAL)<br/>Int64 Exact Ledger • Agri/Residential Rentals • FIFO SyncOutbox"]
         SYNC["SyncEngine + OutboxCompactor<br/>rpc_sync_head • rpc_push_batch • Mutex AuthRefresh"]
         UI --> REPO
         UI --> SMART
@@ -183,7 +183,7 @@ flowchart TB
         AUTH["Supabase Auth<br/>Google Credential Manager + Email OTP"]
         RPC["PostgreSQL 16 + RLS (20+ Tables)<br/>Atomic SECURITY DEFINER RPCs<br/>Advisory Locks + PT429 Anti-Flood Rate Limits"]
         RT["Supabase Realtime<br/>WebSocket Family Change Stream"]
-        EDGE["Edge Function: market-rates<br/>15-Min Cached Gold, Silver, USD & SAR"]
+        EDGE["Edge Function: market-rates<br/>15-Min Cached Gold, Silver, SAR &amp; FX"]
     end
 
     subgraph Ecosystem["Web & Release Infrastructure"]
@@ -194,7 +194,7 @@ flowchart TB
     SYNC <-->|"Ktor HTTPS (JWT + Batch Delta)"| RPC
     SYNC <-->|"Token Refresh"| AUTH
     RT -.->|"Realtime Trigger"| SYNC
-    REPO -->|"Live Nisab & FX"| EDGE
+    REPO -->|"Live Nisab & SAR/FX"| EDGE
     UI -->|"In-App Update Check"| REL
     AUTH -.->|"Email Confirm & Reset"| WEB
 ```
@@ -225,13 +225,13 @@ flowchart TB
 
 <div dir="rtl">
 
-**Mo-Finance** هو تطبيق أندرويد نيتف (**Kotlin + Jetpack Compose**) متكامل للإدارة المالية الشخصية والعائلية، صُمم ليكون عملياً للأسرة المصرية والعربية مع معايير أمان وهندسة إنتاجية عالية:
+**Mo-Finance** هو تطبيق أندرويد نيتف (**Kotlin + Jetpack Compose**) متكامل للإدارة المالية الشخصية والعائلية وإدارة الأصول، مهيّأ لاحتياجات **السوق السعودي والخليجي** بمعايير أمان وهندسة إنتاجية عالية:
 
-- **يعمل 100% أوفلاين بمزامنة ذكية:** قاعدة بيانات SQLite v4 محلية مع ضغط حتى 30 عملية في طلب واحد (`rpc_push_batch`)، معالجة تعارضات التعديل، ومزامنة لحظية عبر WebSockets.
-- **خصوصية شخصية مطلقة + تعاون عائلي مرن:** حساباتك ومعاملاتك الشخصية محمية بـ **PostgreSQL RLS** ولا يراها أحد إلا بموافقتك في **"المشاركة مع العيلة"**، مع إنشاء حتى **3 عيلات** والانضمام حتى **10 عيلات** وحماية ضد السبام ومحاولات التخمين (`PT429`).
-- **تصنيف تلقائي ذكي بدون إنترنت:** يتعرف على اللهجة المصرية والإنجليزية وتصنيفاتك المخصصة ويتعلم من سجلك السابق في أقل من 1 مللي ثانية.
-- **وحدات متخصصة للعيلة:** حاسبة **الزكاة** بأسعار **الذهب عيار 24/21/18 والفضة والدولار والريال** لايف، إدارة **الأراضي الزراعية والإيجارات** بالفدان والقيراط والسهم، وسجل **نُقط الأفراح** المتبادل مع رفع إكسل وتصوير الدفتر.
-- **التقاط إشعارات البنوك بدون إذن SMS + قفل بالبصمة:** يعمل محلياً بالكامل للبنك الأهلي وبنك مصر وCIB وإنستاباي وفودافون كاش.
+- **إدارة الأراضي والإيجارات لكافة المشاريع الزراعية والسكنية:** دفتر دقيق لمتابعة المزارع والأراضي المقسّمة والوحدات والشقق والفلل المؤجّرة، مع نسب إشغال المستأجرين، العقود، المتأخرات، ونظام **عُهد التحصيل والتسوية** بنطاقين منفصلين (شخصي وعائلي).
+- **حاسبة الزكاة بالريال السعودي (`SAR`) وأسعار الذهب لايف:** تحديث تلقائي كل 15 دقيقة لأسعار الذهب عيار `24/21/18` والفضة والريال السعودي والعملات، مع دعم **زكاة المحاصيل الزراعية (`5% / 10%`)** وسجل المستحقين والصرف.
+- **التقاط إشعارات البنوك السعودية بدون إذن SMS:** قراءة محلية اختيارية على جهازك لإشعارات **مصرف الراجحي** و**البنك الأهلي السعودي (`SNB`)** و **`STC Pay`** (والبنوك والمحافظ العربية) مع استبعاد أكواد `OTP` تلقائياً وقفل بالبصمة والـ `PIN`.
+- **يعمل 100% أوفلاين بمزامنة ذكية:** قاعدة بيانات `SQLite v4` محلية تعمل بكفاءة حتى في المزارع والمواقع ضعيفة الشبكة، مع ضغط حتى 30 عملية في طلب واحد (`rpc_push_batch`) ومزامنة لحظية عبر WebSockets.
+- **خصوصية شخصية مطلقة + تعاون عائلي مرن:** حساباتك وممتلكاتك الشخصية محمية بـ **PostgreSQL RLS**، مع إمكانية إنشاء حتى **3 مساحات/عيلات** والانضمام حتى **10** وحماية ضد السبام ومحاولات التخمين (`PT429`)، بالإضافة إلى سجل **العانية ونُقط المناسبات** مع رفع إكسل وتصوير الدفتر.
 
 </div>
 

@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Mo-Finance GitHub Pages Interactive Controller
+   Mo-Finance GitHub Pages Interactive Controller (Saudi & GCC Positioning)
    - Bilingual AR/EN switcher (URL param + localStorage)
    - Modern 2-state Color Scheme override (synced with <meta name="color-scheme">)
    - Theme-Aware Interactive Hero Device Previewer
-   - Bilingual Live On-Device SmartCategoryClassifier Mirror Demo
-   - Regional Wealth Pillar Tabs
+   - Saudi-Ready Live On-Device SmartCategoryClassifier Mirror Demo
+   - Agricultural & Residential Lands, Live SAR Zakat, Al-Aniyah & Multi-Family Tabs
    - Balanced 16-Screen Gallery (4×4 = zero orphans) + Native <dialog closedby="any">
    ========================================================================== */
 
@@ -12,6 +12,7 @@
   "use strict";
 
   // Curated 16 screens: exact 4 groups × 4 screens = 0 orphan cards across all breakpoints
+  // Top 8 featured screens highlight Core Finance, Agri/Residential Rentals, Live SAR Zakat, Saudi Bank Capture & Dark Mode
   const SCREENS = [
     // Group 1: Core Finance (4)
     {
@@ -20,7 +21,7 @@
       featured: true,
       titleAr: "الرئيسية (فاتح)",
       titleEn: "Dashboard Hero (Light)",
-      descAr: "فصل واضح بين رصيد الكاش ورصيد البنوك والمحافظ وصافي الفترة والمؤشرات اليومية.",
+      descAr: "فصل واضح بين رصيد النقد ورصيد الحسابات البنكية والمحافظ وصافي الفترة والمؤشرات اليومية.",
       descEn: "Total personal balance with explicit Cash vs. Banks pills, Period Net, and daily KPIs."
     },
     {
@@ -35,7 +36,7 @@
     {
       src: "screenshots/04-transactions-ledger.png",
       group: "finance",
-      featured: true,
+      featured: false,
       titleAr: "سجل معاملاتي المبسّط",
       titleEn: "Distilled Transactions Ledger",
       descAr: "بحث مطوي، إدخال جماعي مضغوط، ومشاركة انتقائية مع العيلة لزيادة مساحة عرض المعاملات.",
@@ -47,49 +48,49 @@
       featured: true,
       titleAr: "فلتر التقويم الموحّد",
       titleEn: "Unified Calendar Date Filter",
-      descAr: "اختصارات فورية (اليوم، أمس، 7/30 يوم) مع اختيار يوم واحد أو نطاق من — إلى في نافذة واحدة.",
-      descEn: "1-tap presets plus Single Day and guided 2-step From → Next → To range selection."
+      descAr: "اختصارات فورية (اليوم، أمس، 7/30 يوم) مع اختيار يوم واحد أو نطاق من — إلى لتتبع المصاريف والإيجارات.",
+      descEn: "1-tap presets plus Single Day and guided 2-step From → Next → To range filtering."
     },
 
-    // Group 2: Family & Regional Wealth (4)
+    // Group 2: Lands, Projects & Family Wealth (4)
     {
       src: "screenshots/07-family-hub.png",
       group: "family",
       featured: true,
-      titleAr: "مركز العيلة المشترك",
-      titleEn: "Multi-Family Hub",
-      descAr: "متابعة حية لأركان العيلة المشتركة: زكاة العيلة، الأراضي والإيجارات، نُقط الأفراح، وعُهد التحصيل.",
-      descEn: "Unified hub for shared Family Zakat, agricultural lands, rent custody settlements, and Nuqta."
+      titleAr: "مركز العيلة والمشاريع المشتركة",
+      titleEn: "Multi-Family & Projects Hub",
+      descAr: "متابعة حية لأركان العيلة: الأراضي والمشاريع الزراعية والسكنية، عُهد التحصيل، زكاة العيلة، والعانية.",
+      descEn: "Unified hub for shared agricultural & residential rentals, rent custody, Family Zakat, and Al-Aniyah."
     },
     {
       src: "screenshots/09-zakat-live-rates.png",
       group: "family",
       featured: true,
-      titleAr: "الزكاة وأسعار الذهب والعملات لايف",
-      titleEn: "Zakat Calculator & Live Market Rates",
-      descAr: "تحديث تلقائي لأسعار الذهب 24/21/18 والفضة والدولار والريال مع حساب النصاب بالعملات المتعددة.",
-      descEn: "Auto-refreshing 24K/21K/18K Gold, Silver, USD, and SAR rates with multi-currency Nisab."
+      titleAr: "الزكاة وأسعار الذهب والريال السعودي لايف",
+      titleEn: "Zakat Calculator & Live SAR / Gold Rates",
+      descAr: "تحديث تلقائي لأسعار الذهب 24/21/18 والفضة والريال السعودي (SAR) والعملات مع زكاة المحاصيل 5%/10%.",
+      descEn: "Auto-refreshing 24K/21K/18K Gold, Silver, SAR & FX rates with multi-currency Nisab and crop Zakat."
     },
     {
       src: "screenshots/10-lands-rentals.png",
       group: "family",
-      featured: false,
-      titleAr: "الأراضي الزراعية وعقود الإيجار",
-      titleEn: "Agricultural Lands & Rentals",
-      descAr: "حسابات دقيقة للفدان والقيراط والسهم، نسب إشغال المستأجرين، ومتابعة الإيجار والمتأخرات.",
-      descEn: "Exact Feddan/Qirat/Sahm splits, visual tenant occupancy bars, and overdue rent tracking."
+      featured: true,
+      titleAr: "الأراضي والإيجارات للمشاريع الزراعية والسكنية",
+      titleEn: "Lands & Rentals (Agricultural & Residential)",
+      descAr: "إدارة شاملة للمزارع والأراضي والوحدات السكنية، نسب إشغال المستأجرين، العقود، والمتأخرات وعُهد التحصيل.",
+      descEn: "Manage farms, plots, and residential rental units with occupancy bars, leases, arrears, and rent custody."
     },
     {
       src: "screenshots/11-wedding-nuqta.png",
       group: "family",
       featured: false,
-      titleAr: "سجل نُقط الأفراح المتبادل",
-      titleEn: "Wedding Nuqta Mutual Ledger",
-      descAr: "مقارنة «نقطنا» مقابل «نقطونا» مع إدخال جماعي ورفع إكسل وتصوير الدفتر الورقي.",
-      descEn: "Mutual gifted-vs-received balance bars with bulk entry, Excel import, and notebook scan."
+      titleAr: "سجل العانية ونُقط المناسبات",
+      titleEn: "Al-Aniyah & Occasion Gifting Ledger",
+      descAr: "مقارنة العانية والمجاملات المتبادلة مع إدخال جماعي ورفع إكسل وتصوير الدفتر الورقي.",
+      descEn: "Mutual gifted-vs-received balance bars with bulk entry, Excel import, and opt-in notebook OCR."
     },
 
-    // Group 3: Security & Insights (4)
+    // Group 3: Security, Banks & Insights (4)
     {
       src: "screenshots/06-analytics-donut.png",
       group: "security",
@@ -103,15 +104,15 @@
       src: "screenshots/08-family-quota-switcher.png",
       group: "security",
       featured: false,
-      titleAr: "سويتشر عيلاتي وحد الـ 3 عيلات",
-      titleEn: "My Families Switcher & 3-Family Quota",
-      descAr: "تبديل فوري بين العيلات مع عرض عدّاد الإنشاء (حد أقصى 3 عيلات منشأة و10 نشطة).",
-      descEn: "Instant workspace switcher showing active creation quota (max 3 created / 10 active)."
+      titleAr: "سويتشر عيلاتي وإدارة المحافظ العائلية",
+      titleEn: "My Families Switcher & 3-Space Quota",
+      descAr: "تبديل فوري بين حتى 3 مساحات منشأة و10 نشطة لإدارة عيلتك أو مشاريعك العقارية المستقلة.",
+      descEn: "Instant workspace switcher for up to 3 created and 10 active family or property spaces."
     },
     {
       src: "screenshots/12-biometric-pin-lock.png",
       group: "security",
-      featured: true,
+      featured: false,
       titleAr: "قفل الأمان بالبصمة والـ PIN",
       titleEn: "Biometric & PIN Security Gate",
       descAr: "حماية التطبيق بالكامل أو قفل كل عيلة بكود سري 4/6 أرقام (PBKDF2) مع البصمة.",
@@ -120,11 +121,11 @@
     {
       src: "screenshots/13-bank-autocapture.png",
       group: "security",
-      featured: false,
-      titleAr: "الالتقاط الذكي لإشعارات البنوك",
-      titleEn: "Zero-SMS Bank Auto-Capture",
-      descAr: "قراءة محلية اختيارية لإشعارات البنك الأهلي وبنك مصر وCIB وإنستاباي وفودافون كاش بدون إذن SMS.",
-      descEn: "Opt-in local NotificationListener for Egyptian banks & wallets with zero SMS permission."
+      featured: true,
+      titleAr: "الالتقاط الذكي لإشعارات البنوك السعودية",
+      titleEn: "Zero-SMS Saudi Bank Auto-Capture",
+      descAr: "قراءة محلية اختيارية لإشعارات مصرف الراجحي والأهلي السعودي (SNB) وSTC Pay بدون إذن SMS.",
+      descEn: "Opt-in local NotificationListener for Al Rajhi, SNB, STC Pay & regional banks with zero SMS permission."
     },
 
     // Group 4: Dark Mode & Accessibility (4)
@@ -168,19 +169,19 @@
 
   const LAB_SAMPLES = {
     ar: [
-      { label: "تفويلة بنزين 92", text: "تفويلة بنزين 92" },
-      { label: "علاج لاماني", text: "علاج لاماني" },
-      { label: "صيدلية العزبي", text: "صيدلية العزبي" },
-      { label: "تجديد باقة نت وي", text: "تجديد باقة نت وي" },
-      { label: "سوبرماركت خضار", text: "سوبرماركت خضار وفاكهة" },
-      { label: "فاتورة الكهرباء", text: "شحن كارت الكهرباء" }
+      { label: "تفويلة بنزين أرامكو", text: "تفويلة بنزين أرامكو" },
+      { label: "إيجار شقة سكنية", text: "دفعة إيجار شقة سكنية" },
+      { label: "صيدلية النهدي", text: "صيدلية النهدي" },
+      { label: "فاتورة STC فايبر", text: "فاتورة STC فايبر" },
+      { label: "مقاضي هايبر بندة", text: "مقاضي هايبر بندة" },
+      { label: "علاج لاماني", text: "علاج لاماني" }
     ],
     en: [
-      { label: "Uber airport fuel", text: "Uber airport fuel" },
-      { label: "El Ezaby Pharmacy", text: "El Ezaby Pharmacy" },
-      { label: "Carrefour grocery", text: "Carrefour grocery & coffee" },
-      { label: "WE internet bill", text: "WE fiber internet bill" },
-      { label: "Electricity card", text: "Prepaid electricity bill" },
+      { label: "Aramco fuel station", text: "Aramco fuel station" },
+      { label: "Residential unit rent", text: "Residential unit rent" },
+      { label: "Al-Nahdi Pharmacy", text: "Al-Nahdi Pharmacy" },
+      { label: "STC fiber bill", text: "STC fiber bill" },
+      { label: "Panda supermarket", text: "Panda supermarket grocery" },
       { label: "علاج لاماني (Custom)", text: "علاج لاماني" }
     ]
   };
@@ -315,7 +316,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Live Bilingual SmartCategoryClassifier Mirror Demo
+     4. Live Bilingual SmartCategoryClassifier Mirror Demo (Saudi-Ready)
      ------------------------------------------------------------------------ */
   const labCatName = document.getElementById("labCategoryName");
   const labCatPill = document.getElementById("labCategoryPill");
@@ -361,61 +362,61 @@
       ar: "المواصلات والبنزين",
       en: "Transport & Fuel",
       color: "#61469E",
-      tierAr: "الطبقة 3 • قاموس اللهجة المصرية والإنجليزية",
-      tierEn: "Tier 3 • Egyptian Arabic & English Dictionary",
-      explainAr: "تم التعرف على مصطلحات الوقود والمواصلات محلياً في أقل من 1ms بدون إنترنت.",
-      explainEn: "Matched fuel & transport vocabulary locally in <1ms with zero network call.",
-      stems: ["بنزين", "تفويله", "اوبر", "كريم", "مواصلات", "تاكسي", "مترو", "سولار", "uber", "fuel", "gas", "petrol", "parking", "careem", "taxi"]
+      tierAr: "الطبقة 3 • قاموس المفردات العربية والإنجليزية",
+      tierEn: "Tier 3 • Arabic & English Domain Dictionary",
+      explainAr: "تم التعرف على محطات الوقود والمواصلات (أرامكو، الدريس، ساسكو، أوبر، كريم) محلياً في أقل من 1ms.",
+      explainEn: "Matched fuel & transport vocabulary (Aramco, Uber, Careem) locally in <1ms with zero network call.",
+      stems: ["بنزين", "تفويله", "ارامكو", "الدريس", "ساسكو", "اوبر", "كريم", "مواصلات", "تاكسي", "مترو", "سولار", "وقود", "aramco", "aldrees", "sasco", "uber", "fuel", "gas", "petrol", "parking", "careem", "taxi"]
+    },
+    {
+      ar: "السكن والإيجارات والمرافق",
+      en: "Property, Rent & Utilities",
+      color: "#8D6417",
+      tierAr: "الطبقة 3 • قاموس العقارات والإيجارات والمرافق",
+      tierEn: "Tier 3 • Property, Rentals & Utilities Dictionary",
+      explainAr: "تم تصنيف دفعات إيجار الشقق والفلل والمزارع وفواتير الكهرباء والمياه تلقائياً على جهازك.",
+      explainEn: "Detected residential/farm rent payments and household utility bills automatically on-device.",
+      stems: ["ايجار", "اجار", "شقه", "سكني", "سكنيه", "فيلا", "عماره", "مزرعه", "ارض", "عقار", "مجمع", "كهرباء", "كهربا", "مياه", "ميه", "غاز", "فاتوره", "residential", "apartment", "villa", "farm", "property", "compound", "rent", "lease", "electricity", "water", "utility", "utilities", "bill"]
     },
     {
       ar: "العلاج والصحة",
       en: "Health & Medical",
       color: "#B4472F",
-      tierAr: "الطبقة 3 • قاموس اللهجة المصرية والإنجليزية",
-      tierEn: "Tier 3 • Egyptian Arabic & English Dictionary",
-      explainAr: "تم رصد مفردات الصيدليات والأطباء والتحاليل تلقائياً داخل جهازك.",
-      explainEn: "Detected pharmacy, doctor, and medical terminology completely on-device.",
-      stems: ["صيدليه", "العزبي", "دكتور", "علاج", "ادويه", "دوا", "كشف", "تحاليل", "مستشفي", "اسنان", "pharmacy", "ezaby", "doctor", "clinic", "dental", "hospital", "medicine"]
+      tierAr: "الطبقة 3 • قاموس المفردات العربية والإنجليزية",
+      tierEn: "Tier 3 • Arabic & English Domain Dictionary",
+      explainAr: "تم رصد الصيدليات والعيادات والمستشفيات (النهدي، الدواء، العيادات) تلقائياً داخل جهازك.",
+      explainEn: "Detected pharmacy, doctor, and medical terminology (Al-Nahdi, clinics) completely on-device.",
+      stems: ["صيدليه", "النهدي", "نهده", "الدواء", "العزبي", "دكتور", "علاج", "ادويه", "دوا", "كشف", "تحاليل", "مستشفي", "اسنان", "nahdi", "pharmacy", "ezaby", "doctor", "clinic", "dental", "hospital", "medicine"]
     },
     {
       ar: "الإنترنت والاتصالات",
       en: "Internet & Telecom",
       color: "#1B7A82",
-      tierAr: "الطبقة 3 • قاموس اللهجة المصرية والإنجليزية",
-      tierEn: "Tier 3 • Egyptian Arabic & English Dictionary",
-      explainAr: "مطابقة دقيقة لكلمات باقات الإنترنت وشركات الاتصالات دون تداخل مع كلمات أطول.",
-      explainEn: "Exact boundary match for telecom & internet keywords (immune to substring hijacks).",
-      stems: ["نت", "انترنت", "وي", "باقه", "فودافون", "اورنج", "اتصالات", "رصيد", "موبايل", "راوتر", "internet", "wifi", "fiber", "vodafone", "orange", "telecom", "mobile"]
+      tierAr: "الطبقة 3 • قاموس المفردات العربية والإنجليزية",
+      tierEn: "Tier 3 • Arabic & English Domain Dictionary",
+      explainAr: "مطابقة دقيقة لفواتير الاتصالات والإنترنت (STC، موبايلي، زين، فايبر) دون تداخل مع كلمات أطول.",
+      explainEn: "Exact boundary match for telecom & fiber bills (STC, Mobily, Zain) immune to substring hijacks.",
+      stems: ["stc", "موبايلي", "زين", "نت", "انترنت", "فايبر", "وي", "باقه", "جوال", "رصيد", "موبايل", "راوتر", "mobily", "zain", "internet", "wifi", "fiber", "telecom", "mobile"]
     },
     {
-      ar: "الأكل والشرب",
+      ar: "الأكل والشرب والمقاضي",
       en: "Food & Groceries",
       color: "#0F4D3A",
-      tierAr: "الطبقة 3 • قاموس اللهجة المصرية والإنجليزية",
-      tierEn: "Tier 3 • Egyptian Arabic & English Dictionary",
-      explainAr: "تم تصنيف مشتريات السوبرماركت والمطاعم والكافيهات فورياً أثناء الكتابة.",
-      explainEn: "Classified grocery, restaurant, and coffee entries live as you type.",
-      stems: ["سوبرماركت", "سوبر", "ماركت", "خضار", "فاكهه", "فطار", "غدا", "عشا", "مطعم", "كافيه", "قهوه", "بن", "فول", "طعميه", "كشري", "كارفور", "carrefour", "coffee", "grocery", "food", "restaurant", "cafe", "pizza"]
-    },
-    {
-      ar: "الكهرباء والمياه والغاز",
-      en: "Utilities & Bills",
-      color: "#8D6417",
-      tierAr: "الطبقة 3 • قاموس اللهجة المصرية والإنجليزية",
-      tierEn: "Tier 3 • Egyptian Arabic & English Dictionary",
-      explainAr: "تم التعرف على فواتير المرافق المنزلية وشحن الكروت تلقائياً.",
-      explainEn: "Detected household utility bills and prepaid meter charges automatically.",
-      stems: ["كهرباء", "كهربا", "ميه", "مياه", "غاز", "ايجار", "فاتوره", "كارت", "electricity", "water", "utility", "utilities", "rent", "bill"]
+      tierAr: "الطبقة 3 • قاموس المفردات العربية والإنجليزية",
+      tierEn: "Tier 3 • Arabic & English Domain Dictionary",
+      explainAr: "تم تصنيف المقاضي والتموينات والمطاعم (بندة، العثيم، الدانوب، التميمي، كارفور) فورياً أثناء الكتابة.",
+      explainEn: "Classified groceries, supermarkets, and coffee entries (Panda, Othaim, Danube, Carrefour) live as you type.",
+      stems: ["بنده", "العثيم", "عثيم", "الدانوب", "دانوب", "التميمي", "تميمي", "مقاضي", "تموينات", "سوبرماركت", "هايبر", "خضار", "فاكهه", "فطور", "غدا", "عشا", "مطعم", "كافيه", "قهوه", "كارفور", "panda", "othaim", "danube", "tamimi", "carrefour", "coffee", "grocery", "supermarket", "food", "restaurant", "cafe", "pizza"]
     },
     {
       ar: "التعليم والدراسة",
       en: "Education",
       color: "#2F5C9E",
-      tierAr: "الطبقة 3 • قاموس اللهجة المصرية والإنجليزية",
-      tierEn: "Tier 3 • Egyptian Arabic & English Dictionary",
-      explainAr: "تم تصنيف مصاريف المدارس والكتب والدروس والكورسات تلقائياً.",
+      tierAr: "الطبقة 3 • قاموس المفردات العربية والإنجليزية",
+      tierEn: "Tier 3 • Arabic & English Domain Dictionary",
+      explainAr: "تم تصنيف رسوم المدارس والجامعات والكتب والدورات التدريبية تلقائياً.",
       explainEn: "Matched school tuition, books, courses, and tutoring entries locally.",
-      stems: ["مدرسه", "جامعه", "كتب", "دروس", "كورس", "حضانه", "تعليم", "school", "tuition", "books", "course", "university"]
+      stems: ["مدرسه", "جامعه", "كتب", "دروس", "دوره", "كورس", "حضانه", "تعليم", "school", "tuition", "books", "course", "university"]
     }
   ];
 
@@ -477,8 +478,8 @@
       labCatPill.style.color = "#FFFFFF";
       labTierText.textContent = isEn ? "On-device (<1ms)" : "محلي على جهازك (<1ms)";
       labExplain.textContent = isEn
-        ? "Try typing 'Uber fuel', 'Carrefour', or tapping any sample chip above."
-        : "جرّب كتابة «تفويلة بنزين» أو «علاج لاماني» أو اضغط على أي مثال بالأعلى.";
+        ? "Try typing 'Aramco fuel', 'Residential rent', or tapping any sample chip above."
+        : "جرّب كتابة «تفويلة بنزين أرامكو» أو «إيجار شقة سكنية» أو اضغط على أي مثال بالأعلى.";
       return;
     }
     labCatName.textContent = isEn ? res.en : res.ar;
@@ -497,7 +498,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Regional Wealth Pillar Tabs
+     5. Regional Wealth & Projects Pillar Tabs
      ------------------------------------------------------------------------ */
   const pillarTabs = Array.from(document.querySelectorAll(".pillar-tab"));
   const pillarPanels = Array.from(document.querySelectorAll(".pillar-panel"));
