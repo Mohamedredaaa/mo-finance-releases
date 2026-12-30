@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamedredaaa.github.io/mo-finance-releases/sitemap.xml

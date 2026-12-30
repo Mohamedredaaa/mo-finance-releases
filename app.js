@@ -1,51 +1,51 @@
 /* ==========================================================================
-   Mo-Finance GitHub Pages Interactive Controller (Saudi & GCC Positioning)
+   Mo-Finance GitHub Pages Interactive Controller
+   - 100% Dynamic Light <-> Dark Synchronization across EVERY screen, frame & icon
    - Bilingual AR/EN switcher (URL param + localStorage)
    - Modern 2-state Color Scheme override (synced with <meta name="color-scheme">)
-   - Theme-Aware Interactive Hero Device Previewer
    - Saudi-Ready Live On-Device SmartCategoryClassifier Mirror Demo
    - Agricultural & Residential Lands, Live SAR Zakat, Al-Aniyah & Multi-Family Tabs
-   - Balanced 16-Screen Gallery (4×4 = zero orphans) + Native <dialog closedby="any">
+   - Balanced 12-Screen Responsive Gallery (4-col / 3-col / 2-col = 0 Orphans)
    ========================================================================== */
 
 (() => {
   "use strict";
 
-  // Curated 16 screens: exact 4 groups × 4 screens = 0 orphan cards across all breakpoints
-  // Top 8 featured screens highlight Core Finance, Agri/Residential Rentals, Live SAR Zakat, Saudi Bank Capture & Dark Mode
+  // 12 Distinct App Screens — EVERY screen has BOTH a real Light capture AND a real Dark capture!
+  // 3 groups × 4 screens = 12 (divisible by 4, 3, and 2 -> zero orphan cards on Desktop, Tablet & Mobile)
   const SCREENS = [
     // Group 1: Core Finance (4)
     {
-      src: "screenshots/01-dashboard-light.png",
+      light: "screenshots/01-dashboard-light.png",
+      dark: "screenshots/02-dashboard-dark.png",
       group: "finance",
-      featured: true,
-      titleAr: "الرئيسية (فاتح)",
-      titleEn: "Dashboard Hero (Light)",
+      titleAr: "الرئيسية",
+      titleEn: "Dashboard Hero",
       descAr: "فصل واضح بين رصيد النقد ورصيد الحسابات البنكية والمحافظ وصافي الفترة والمؤشرات اليومية.",
       descEn: "Total personal balance with explicit Cash vs. Banks pills, Period Net, and daily KPIs."
     },
     {
-      src: "screenshots/03-quick-add-smart-cat.png",
+      light: "screenshots/03-quick-add-smart-cat.png",
+      dark: "screenshots/15-quick-add-dark.png",
       group: "finance",
-      featured: true,
       titleAr: "الإضافة السريعة والتصنيف التلقائي",
       titleEn: "Quick Add & Live Auto-Categorization",
       descAr: "اختيار تلقائي للتصنيف في أقل من 1ms فور كتابة التفاصيل مع تمييز واضح بين الدخل والمصروف.",
       descEn: "Instant <1ms on-device category suggestion with unmistakable Expense/Income visual cues."
     },
     {
-      src: "screenshots/04-transactions-ledger.png",
+      light: "screenshots/04-transactions-ledger.png",
+      dark: "screenshots/14-transactions-dark.png",
       group: "finance",
-      featured: false,
       titleAr: "سجل معاملاتي المبسّط",
       titleEn: "Distilled Transactions Ledger",
       descAr: "بحث مطوي، إدخال جماعي مضغوط، ومشاركة انتقائية مع العيلة لزيادة مساحة عرض المعاملات.",
       descEn: "Collapsible search, compact bulk entry, and selective family sharing maximizing visible rows."
     },
     {
-      src: "screenshots/05-calendar-range-filter.png",
+      light: "screenshots/05-calendar-range-filter.png",
+      dark: "screenshots/05-calendar-range-filter-dark.png",
       group: "finance",
-      featured: true,
       titleAr: "فلتر التقويم الموحّد",
       titleEn: "Unified Calendar Date Filter",
       descAr: "اختصارات فورية (اليوم، أمس، 7/30 يوم) مع اختيار يوم واحد أو نطاق من — إلى لتتبع المصاريف والإيجارات.",
@@ -54,116 +54,78 @@
 
     // Group 2: Lands, Projects & Family Wealth (4)
     {
-      src: "screenshots/07-family-hub.png",
+      light: "screenshots/10-lands-rentals.png",
+      dark: "screenshots/10-lands-rentals-dark.png",
       group: "family",
-      featured: true,
-      titleAr: "مركز العيلة والمشاريع المشتركة",
-      titleEn: "Multi-Family & Projects Hub",
-      descAr: "متابعة حية لأركان العيلة: الأراضي والمشاريع الزراعية والسكنية، عُهد التحصيل، زكاة العيلة، والعانية.",
-      descEn: "Unified hub for shared agricultural & residential rentals, rent custody, Family Zakat, and Al-Aniyah."
-    },
-    {
-      src: "screenshots/09-zakat-live-rates.png",
-      group: "family",
-      featured: true,
-      titleAr: "الزكاة وأسعار الذهب والريال السعودي لايف",
-      titleEn: "Zakat Calculator & Live SAR / Gold Rates",
-      descAr: "تحديث تلقائي لأسعار الذهب 24/21/18 والفضة والريال السعودي (SAR) والعملات مع زكاة المحاصيل 5%/10%.",
-      descEn: "Auto-refreshing 24K/21K/18K Gold, Silver, SAR & FX rates with multi-currency Nisab and crop Zakat."
-    },
-    {
-      src: "screenshots/10-lands-rentals.png",
-      group: "family",
-      featured: true,
       titleAr: "الأراضي والإيجارات للمشاريع الزراعية والسكنية",
       titleEn: "Lands & Rentals (Agricultural & Residential)",
       descAr: "إدارة شاملة للمزارع والأراضي والوحدات السكنية، نسب إشغال المستأجرين، العقود، والمتأخرات وعُهد التحصيل.",
       descEn: "Manage farms, plots, and residential rental units with occupancy bars, leases, arrears, and rent custody."
     },
     {
-      src: "screenshots/11-wedding-nuqta.png",
+      light: "screenshots/09-zakat-live-rates.png",
+      dark: "screenshots/09-zakat-live-rates-dark.png",
       group: "family",
-      featured: false,
+      titleAr: "الزكاة وأسعار الذهب والريال السعودي لايف",
+      titleEn: "Zakat Calculator & Live SAR / Gold Rates",
+      descAr: "تحديث تلقائي لأسعار الذهب 24/21/18 والفضة والريال السعودي (SAR) والعملات مع زكاة المحاصيل 5%/10%.",
+      descEn: "Auto-refreshing 24K/21K/18K Gold, Silver, SAR & FX rates with multi-currency Nisab and crop Zakat."
+    },
+    {
+      light: "screenshots/07-family-hub.png",
+      dark: "screenshots/07-family-hub-dark.png",
+      group: "family",
+      titleAr: "مركز العيلة والمشاريع المشتركة",
+      titleEn: "Multi-Family & Projects Hub",
+      descAr: "متابعة حية لأركان العيلة: الأراضي والمشاريع الزراعية والسكنية، عُهد التحصيل، زكاة العيلة، والعانية.",
+      descEn: "Unified hub for shared agricultural & residential rentals, rent custody, Family Zakat, and Al-Aniyah."
+    },
+    {
+      light: "screenshots/11-wedding-nuqta.png",
+      dark: "screenshots/11-wedding-nuqta-dark.png",
+      group: "family",
       titleAr: "سجل العانية ونُقط المناسبات",
       titleEn: "Al-Aniyah & Occasion Gifting Ledger",
       descAr: "مقارنة العانية والمجاملات المتبادلة مع إدخال جماعي ورفع إكسل وتصوير الدفتر الورقي.",
       descEn: "Mutual gifted-vs-received balance bars with bulk entry, Excel import, and opt-in notebook OCR."
     },
 
-    // Group 3: Security, Banks & Insights (4)
+    // Group 3: Security, Saudi Banks & Insights (4)
     {
-      src: "screenshots/06-analytics-donut.png",
+      light: "screenshots/06-analytics-donut.png",
+      dark: "screenshots/06-analytics-donut-dark.png",
       group: "security",
-      featured: false,
       titleAr: "تحليلات المصاريف والتنبيهات غير المعتادة",
       titleEn: "Expense Donut & Anomaly Detection",
       descAr: "توزيع التصنيفات بألوان مميزة مضمونة + رصد تلقائي للمصروفات الأعلى من المتوسط بـ 1.8×.",
       descEn: "Guaranteed distinct-color category donut, ranked bars, and automatic ≥1.8× spend alerts."
     },
     {
-      src: "screenshots/08-family-quota-switcher.png",
+      light: "screenshots/08-family-quota-switcher.png",
+      dark: "screenshots/08-family-quota-switcher-dark.png",
       group: "security",
-      featured: false,
       titleAr: "سويتشر عيلاتي وإدارة المحافظ العائلية",
       titleEn: "My Families Switcher & 3-Space Quota",
       descAr: "تبديل فوري بين حتى 3 مساحات منشأة و10 نشطة لإدارة عيلتك أو مشاريعك العقارية المستقلة.",
       descEn: "Instant workspace switcher for up to 3 created and 10 active family or property spaces."
     },
     {
-      src: "screenshots/12-biometric-pin-lock.png",
+      light: "screenshots/13-bank-autocapture.png",
+      dark: "screenshots/13-bank-autocapture-dark.png",
       group: "security",
-      featured: false,
-      titleAr: "قفل الأمان بالبصمة والـ PIN",
-      titleEn: "Biometric & PIN Security Gate",
-      descAr: "حماية التطبيق بالكامل أو قفل كل عيلة بكود سري 4/6 أرقام (PBKDF2) مع البصمة.",
-      descEn: "App-wide and per-family 4/6-digit PBKDF2 PIN gate integrated with Android BiometricPrompt."
-    },
-    {
-      src: "screenshots/13-bank-autocapture.png",
-      group: "security",
-      featured: true,
       titleAr: "الالتقاط الذكي لإشعارات البنوك السعودية",
       titleEn: "Zero-SMS Saudi Bank Auto-Capture",
       descAr: "قراءة محلية اختيارية لإشعارات مصرف الراجحي والأهلي السعودي (SNB) وSTC Pay بدون إذن SMS.",
       descEn: "Opt-in local NotificationListener for Al Rajhi, SNB, STC Pay & regional banks with zero SMS permission."
     },
-
-    // Group 4: Dark Mode & Accessibility (4)
     {
-      src: "screenshots/02-dashboard-dark.png",
-      group: "dark",
-      featured: true,
-      titleAr: "الرئيسية (الوضع الداكن)",
-      titleEn: "Deep Forest Dark Mode",
-      descAr: "تصميم داكن متكامل بألوان Deep Forest Slate متحققة وفق معايير التباين WCAG AA.",
-      descEn: "First-class Deep Forest Slate dark theme verified against WCAG AA contrast ratios."
-    },
-    {
-      src: "screenshots/14-transactions-dark.png",
-      group: "dark",
-      featured: false,
-      titleAr: "سجل المعاملات (الوضع الداكن)",
-      titleEn: "Transactions Ledger (Dark)",
-      descAr: "وضوح بصري عالٍ لإشارات الدخل والمصروف والتحويل داخل الوضع الداكن.",
-      descEn: "High-legibility semantic +/- color accents and hairline rows in Dark Mode."
-    },
-    {
-      src: "screenshots/15-quick-add-dark.png",
-      group: "dark",
-      featured: false,
-      titleAr: "الإضافة السريعة (الوضع الداكن)",
-      titleEn: "Quick Add Sheet (Dark)",
-      descAr: "كل التصنيفات بأيقوناتها وألوانها ظاهرة في شاشة واحدة مريحة للعين ليلاً.",
-      descEn: "All icon-backed categories visible on one comfortable low-glare sheet."
-    },
-    {
-      src: "screenshots/16-accessibility-large-font.png",
-      group: "dark",
-      featured: false,
-      titleAr: "دعم الخط الكبير 1.3× بدون أي قص",
-      titleEn: "1.3× Large Font Accessibility",
-      descAr: "تحوّل تلقائي لصفوف المؤشرات والتفاف مرن للشارات لراحة كبار السن ووضوح القراءة.",
-      descEn: "Hero metrics auto-stack cleanly and pills wrap naturally at 1.3× system font scale."
+      light: "screenshots/14-settings-light.png",
+      dark: "screenshots/14-settings-dark.png",
+      group: "security",
+      titleAr: "الحساب والمظهر والتحديث الداخلي",
+      titleEn: "Account, Themes & In-App Updates",
+      descAr: "تبديل فوري بين العربية والإنجليزية والوضع الفاتح والداكن وفحص تحديثات التطبيق الموثّقة بـ SHA-256.",
+      descEn: "Instant AR/EN and Light/Dark switching, profile controls, and SHA-256 verified in-app updates."
     }
   ];
 
@@ -187,7 +149,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     1. Language & Color Scheme Helpers
+     1. Language & Color Scheme Core
      ------------------------------------------------------------------------ */
   const htmlEl = document.documentElement;
   const langToggle = document.getElementById("langToggle");
@@ -218,50 +180,62 @@
     return prefersDarkMql.matches ? "dark" : "light";
   }
 
+  function swapImageSrc(img, nextSrc) {
+    if (!img || !nextSrc) return;
+    if (img.getAttribute("src") === nextSrc) return;
+    img.classList.add("is-swapping");
+    const commit = () => {
+      img.src = nextSrc;
+      img.classList.remove("is-swapping");
+    };
+    const preload = new Image();
+    preload.onload = commit;
+    preload.onerror = commit;
+    preload.src = nextSrc;
+  }
+
+  // Synchronizes EVERY phone image on the entire page with Light or Dark Mode
+  function syncAllThemedScreenshots() {
+    const isDark = getRenderedScheme() === "dark";
+
+    // 1. Update Hero active screen based on active switcher pill
+    if (activeStagePill && heroPhoneImg) {
+      const heroSrc = isDark ? activeStagePill.dataset.srcDark : activeStagePill.dataset.srcLight;
+      heroPhoneImg.dataset.srcLight = activeStagePill.dataset.srcLight || "";
+      heroPhoneImg.dataset.srcDark = activeStagePill.dataset.srcDark || "";
+      swapImageSrc(heroPhoneImg, heroSrc);
+    }
+
+    // 2. Update every static & dynamic .theme-shot (Classifier Lab, all 4 Pillars, all 12 Gallery cards)
+    document.querySelectorAll("img.theme-shot[data-src-light][data-src-dark]").forEach((img) => {
+      if (img === heroPhoneImg) return;
+      const target = isDark ? img.dataset.srcDark : img.dataset.srcLight;
+      swapImageSrc(img, target);
+    });
+
+    // 3. Update Lightbox if open (or preloaded image)
+    if (lightbox && lightbox.open) {
+      syncLightboxContent();
+    } else if (lightboxImg) {
+      const item = SCREENS[lightboxIndex] || SCREENS[0];
+      lightboxImg.src = isDark ? item.dark : item.light;
+    }
+  }
+
   function applySchemeMeta(stored) {
     if (metaScheme) {
       metaScheme.content = stored || "light dark";
     }
-    syncHeroAdaptiveScreen();
+    syncAllThemedScreenshots();
   }
 
   /* ------------------------------------------------------------------------
-     2. Interactive Hero Phone Switcher (Theme-Aware on Dashboard Pill)
+     2. Interactive Hero Phone Switcher (Every Pill Adapts to Light/Dark Mode)
      ------------------------------------------------------------------------ */
   const heroPhoneImg = document.getElementById("heroPhoneImg");
   const heroPhoneCaption = document.getElementById("heroPhoneCaption");
   const stagePills = Array.from(document.querySelectorAll(".stage-pill"));
   let activeStagePill = stagePills[0] || null;
-
-  function resolvePillSrc(pill) {
-    if (!pill) return "screenshots/01-dashboard-light.png";
-    if (pill.dataset.themeAdaptive === "true") {
-      return getRenderedScheme() === "dark"
-        ? pill.dataset.srcDark
-        : pill.dataset.srcLight;
-    }
-    return pill.dataset.src;
-  }
-
-  function swapHeroImage(nextSrc) {
-    if (!heroPhoneImg || !nextSrc) return;
-    if (heroPhoneImg.getAttribute("src") === nextSrc) return;
-    heroPhoneImg.classList.add("is-swapping");
-    const swap = () => {
-      heroPhoneImg.src = nextSrc;
-      heroPhoneImg.classList.remove("is-swapping");
-    };
-    const preload = new Image();
-    preload.onload = swap;
-    preload.onerror = swap;
-    preload.src = nextSrc;
-  }
-
-  function syncHeroAdaptiveScreen() {
-    if (activeStagePill && activeStagePill.dataset.themeAdaptive === "true") {
-      swapHeroImage(resolvePillSrc(activeStagePill));
-    }
-  }
 
   function updateHeroCaption() {
     if (!activeStagePill || !heroPhoneCaption) return;
@@ -278,7 +252,13 @@
         p.setAttribute("aria-selected", p === pill ? "true" : "false");
       });
       activeStagePill = pill;
-      swapHeroImage(resolvePillSrc(pill));
+      const isDark = getRenderedScheme() === "dark";
+      const nextSrc = isDark ? pill.dataset.srcDark : pill.dataset.srcLight;
+      if (heroPhoneImg) {
+        heroPhoneImg.dataset.srcLight = pill.dataset.srcLight || "";
+        heroPhoneImg.dataset.srcDark = pill.dataset.srcDark || "";
+        swapImageSrc(heroPhoneImg, nextSrc);
+      }
       updateHeroCaption();
     });
   });
@@ -302,7 +282,7 @@
 
   prefersDarkMql.addEventListener("change", () => {
     if (!getStoredScheme()) {
-      syncHeroAdaptiveScreen();
+      syncAllThemedScreenshots();
     }
   });
 
@@ -520,24 +500,21 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Balanced 16-Screen Gallery (8 Featured in All + Expand to 16)
+     6. Balanced 12-Screen Theme-Synchronized Gallery
      ------------------------------------------------------------------------ */
   const galleryGrid = document.getElementById("galleryGrid");
-  const galleryMoreWrap = document.getElementById("galleryMoreWrap");
-  const galleryExpandBtn = document.getElementById("galleryExpandBtn");
   const filterChips = Array.from(document.querySelectorAll(".filter-chip"));
   let activeFilter = "all";
-  let galleryExpanded = false;
 
   function renderGallery() {
     if (!galleryGrid) return;
     const isEn = currentLang() === "en";
+    const isDark = getRenderedScheme() === "dark";
+    galleryGrid.dataset.filtered = activeFilter !== "all" ? "true" : "false";
     galleryGrid.innerHTML = "";
 
     SCREENS.forEach((screen, idx) => {
-      const matchesCategory = activeFilter === "all" || screen.group === activeFilter;
-      const matchesLimit = activeFilter !== "all" || galleryExpanded || screen.featured;
-      const hidden = !(matchesCategory && matchesLimit);
+      const hidden = activeFilter !== "all" && screen.group !== activeFilter;
 
       const fig = document.createElement("figure");
       fig.className = "gallery-item";
@@ -550,7 +527,10 @@
       btn.setAttribute("aria-label", (isEn ? "View " : "عرض ") + (isEn ? screen.titleEn : screen.titleAr));
 
       const img = document.createElement("img");
-      img.src = screen.src;
+      img.className = "theme-shot";
+      img.dataset.srcLight = screen.light;
+      img.dataset.srcDark = screen.dark;
+      img.src = isDark ? screen.dark : screen.light;
       img.alt = isEn ? screen.titleEn : screen.titleAr;
       img.width = 540;
       img.height = 1205;
@@ -571,23 +551,6 @@
       fig.appendChild(cap);
       galleryGrid.appendChild(fig);
     });
-
-    if (galleryMoreWrap && galleryExpandBtn) {
-      const showToggle = activeFilter === "all";
-      galleryMoreWrap.hidden = !showToggle;
-      if (showToggle) {
-        const arText = galleryExpanded ? "إظهار أبرز 8 شاشات فقط" : "عرض جميع الـ 16 شاشة";
-        const enText = galleryExpanded ? "Show Top 8 Featured Screens" : "Show All 16 Screens";
-        galleryExpandBtn.innerHTML = `<span class="ar">${arText}</span><span class="en">${enText}</span>`;
-      }
-    }
-  }
-
-  if (galleryExpandBtn) {
-    galleryExpandBtn.addEventListener("click", () => {
-      galleryExpanded = !galleryExpanded;
-      renderGallery();
-    });
   }
 
   filterChips.forEach((chip) => {
@@ -599,7 +562,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. Native Lightbox <dialog closedby="any">
+     7. Native Lightbox <dialog closedby="any"> (Dynamic Light/Dark Screen)
      ------------------------------------------------------------------------ */
   const lightbox = document.getElementById("screenLightbox");
   const lightboxImg = document.getElementById("lightboxImg");
@@ -615,7 +578,8 @@
     const item = SCREENS[lightboxIndex];
     if (!item || !lightboxImg) return;
     const isEn = currentLang() === "en";
-    lightboxImg.src = item.src;
+    const isDark = getRenderedScheme() === "dark";
+    lightboxImg.src = isDark ? item.dark : item.light;
     lightboxImg.alt = isEn ? item.titleEn : item.titleAr;
     if (lightboxTitle) lightboxTitle.textContent = isEn ? item.titleEn : item.titleAr;
     if (lightboxDesc) lightboxDesc.textContent = isEn ? item.descEn : item.descAr;
@@ -707,14 +671,11 @@
       }
     }
 
-    syncHeroAdaptiveScreen();
     updateHeroCaption();
     renderLabSamples();
     renderClassifier(demoInput ? demoInput.value : LAB_SAMPLES[lang][0].text);
     renderGallery();
-    if (lightbox && lightbox.open) {
-      syncLightboxContent();
-    }
+    syncAllThemedScreenshots();
   }
 
   if (langToggle) {
