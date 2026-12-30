@@ -239,6 +239,7 @@ flowchart TB
 
 <div align="center">
 
-Built by **[Mohamed Reda](https://github.com/Mohamedredaaa)** • [Interactive Showcase](https://mohamedredaaa.github.io/mo-finance-releases/) • [Web Portal](https://myfinance-eg.vercel.app) • [Privacy Policy](https://myfinance-eg.vercel.app/privacy) • [Download Latest Release](https://github.com/Mohamedredaaa/mo-finance-releases/releases/latest)
+Built by **[Mohamed Reda](https://github.com/Mohamedredaaa)** • [LinkedIn](https://www.linkedin.com/in/mohamed-amer-2b5754190/) • [WhatsApp (+966 54 168 8578)](https://wa.me/966541688578) • [moamer.work@gmail.com](mailto:moamer.work@gmail.com)  
+[Interactive Showcase](https://mohamedredaaa.github.io/mo-finance-releases/) • [Web Portal](https://myfinance-eg.vercel.app) • [Privacy Policy](https://myfinance-eg.vercel.app/privacy) • [Download Latest Release](https://github.com/Mohamedredaaa/mo-finance-releases/releases/latest)
 
 </div>

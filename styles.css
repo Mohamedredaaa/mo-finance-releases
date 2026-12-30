@@ -1200,7 +1200,7 @@ section[id] {
 .site-footer {
   border-block-start: 1px solid var(--border);
   background-color: var(--surface);
-  padding-block: 22px;
+  padding-block: 26px;
 }
 
 .footer-inner {
@@ -1208,9 +1208,15 @@ section[id] {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 18px 24px;
   font-size: 0.88rem;
   color: var(--text-muted);
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .footer-brand {
@@ -1223,21 +1229,62 @@ section[id] {
   border-radius: 7px;
 }
 
-.footer-links {
+.footer-legal {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
-.footer-links a {
+.footer-legal a {
   color: var(--text-secondary);
   text-decoration: none;
   font-weight: 500;
 }
 
-.footer-links a:hover {
+.footer-legal a:hover {
   color: var(--primary);
   text-decoration: underline;
+}
+
+.footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--ctrl-border);
+  background-color: var(--ctrl-bg);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.footer-chip svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.footer-chip:hover {
+  border-color: var(--primary);
+  background-color: var(--soft-mint);
+}
+
+.footer-chip-whatsapp {
+  border-color: light-dark(rgba(15, 77, 58, 0.34), rgba(62, 161, 120, 0.45));
+  background-color: var(--soft-mint);
 }
 
 /* ==========================================================================
