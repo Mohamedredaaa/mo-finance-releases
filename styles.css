@@ -1249,42 +1249,49 @@ section[id] {
   text-decoration: underline;
 }
 
-.footer-contacts {
+.footer-social {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-}
-
-.footer-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 6px 13px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--ctrl-border);
-  background-color: var(--ctrl-bg);
-  color: var(--text);
-  font-size: 0.84rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
-}
-
-.footer-chip svg {
-  color: var(--primary);
+  gap: 10px;
   flex-shrink: 0;
 }
 
-.footer-chip:hover {
-  border-color: var(--primary);
-  background-color: var(--soft-mint);
+.social-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--ctrl-border);
+  background-color: var(--ctrl-bg);
+  color: var(--ctrl-icon);
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
-.footer-chip-whatsapp {
+@media (prefers-reduced-motion: no-preference) {
+  .social-icon-btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.social-icon-btn:hover {
+  border-color: var(--primary);
+  background-color: var(--soft-mint);
+  color: var(--primary);
+}
+
+.social-icon-whatsapp {
   border-color: light-dark(rgba(15, 77, 58, 0.34), rgba(62, 161, 120, 0.45));
   background-color: var(--soft-mint);
+  color: var(--primary);
+}
+
+.social-icon-whatsapp:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
 }
 
 /* ==========================================================================
@@ -1572,6 +1579,19 @@ section[id] {
 
   .close-actions .btn {
     width: 100%;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-brand-col,
+  .footer-brand,
+  .footer-legal {
+    align-items: center;
+    justify-content: center;
   }
 
   .lightbox-dialog {
